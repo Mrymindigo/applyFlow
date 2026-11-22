@@ -1,14 +1,15 @@
 
-'use client'
+"use client"
 
 import Image from "next/image";
-import { useState } from 'react'
+import { useState} from 'react'
 import HeaderCalendar from '@/components/layout/dashboard/HeaderCalendar'
 import ApplicationStatics from '@/components/layout/dashboard/ApplicationStatics'
 import JobAppliedChart from '@/components/layout/dashboard/JobAppliedChart'
 import UpcomingInterview from '@/components/layout/dashboard/UpcomingInterview'
 
 import { useApplications } from "@/context/ApplicationsContext";
+import RecentApplications from "@/components/layout/dashboard/RecentApplications";
 
 
 type Applications = {
@@ -21,8 +22,8 @@ type Applications = {
 export default function Home() {
 
   return (
-    <main className="mt-8 mx-8">
-      <div className="titleHeader flex items-center justify-between mb-8">
+    <main className="mt-8 flex flex-col gap-8">
+      <div className="titleHeader flex items-center justify-between">
         <div className="flex flex-col gap-2">
           <h1 className="font-bold text-2xl text-text-primary">
             Dashboard
@@ -38,7 +39,7 @@ export default function Home() {
       </div>
 
       {/* user status charts */}
-      <div className="flex items-center w-full justify-center gap-16 h-[70%]">
+      <div className="flex items-center w-full justify-center gap-12 h-[300px]">
          <div className="w-[35%] h-full">
           <ApplicationStatics />
         </div>
@@ -54,7 +55,7 @@ export default function Home() {
 
       {/* recent application history table */}
       <div>
-        table
+        <RecentApplications />
       </div>
     </main>
   );

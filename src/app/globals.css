@@ -32,6 +32,20 @@
   --status-test: #D97706;
   --status-offer: #16A34A;
   --status-rejected: #DC2626;
+
+  /* Status Badge Backgrounds (رنگ متن بَج‌ها همون --status-* بالاست) */
+  --status-wishlist-bg: #F1F5F9;
+  --status-applied-bg: #DBEAFE;
+  --status-interview-bg: #EDE9FE;
+  --status-test-bg: #FEF3C7;
+  --status-offer-bg: #DCFCE7;
+  --status-rejected-bg: #FEE2E2;
+
+  /* Company Avatar Colors */
+  --avatar-1: #76A9B0;
+  --avatar-2: #F1AD54;
+  --avatar-3: #A78BFA;
+  --avatar-4: #BFDBFE;
 }
 
 @theme inline {
@@ -48,6 +62,27 @@
   --color-text-muted: var(--text-muted);
 
   --color-border: var(--border);
+
+  /* Status (text + badge background) */
+  --color-status-wishlist: var(--status-wishlist);
+  --color-status-applied: var(--status-applied);
+  --color-status-interview: var(--status-interview);
+  --color-status-test: var(--status-test);
+  --color-status-offer: var(--status-offer);
+  --color-status-rejected: var(--status-rejected);
+
+  --color-status-wishlist-bg: var(--status-wishlist-bg);
+  --color-status-applied-bg: var(--status-applied-bg);
+  --color-status-interview-bg: var(--status-interview-bg);
+  --color-status-test-bg: var(--status-test-bg);
+  --color-status-offer-bg: var(--status-offer-bg);
+  --color-status-rejected-bg: var(--status-rejected-bg);
+
+  /* Avatars */
+  --color-avatar-1: var(--avatar-1);
+  --color-avatar-2: var(--avatar-2);
+  --color-avatar-3: var(--avatar-3);
+  --color-avatar-4: var(--avatar-4);
 
   --font-sans: var(--font-inter);
   --font-logo: var(--font-jakarta);

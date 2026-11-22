@@ -1,6 +1,6 @@
 import React from 'react'
 import Image from 'next/image'
-import { RiNotification2Line } from "react-icons/ri";
+import { RiNotification2Line } from 'react-icons/ri'
 
 interface HeaderProps {
   src: string,
@@ -10,23 +10,30 @@ interface HeaderProps {
   name: string
 }
 
-export default function Profile({ src , alt , name , height , width }: HeaderProps) {
+export default function Profile({ src, alt, name, height, width }: HeaderProps) {
   return (
-    <div className='flex gap-2 items-center'>
-        <div className='bg-text-muted text-primary-light p-2 rounded-full'>
-          <RiNotification2Line />
-        </div>
-        <span className=''></span>
-        <div className='flex gap-2 items-center'>
-          <Image
-            src={src}
-            alt={alt}
-            height={height}
-            width={width}
-            className='rounded-full'
-          />
-          <span className='text-text-primary'>{name}</span>
-        </div>
+    <div className='flex shrink-0 items-center gap-3'>
+      <button
+        type='button'
+        aria-label='Notifications'
+        className='flex h-10 w-10 items-center justify-center rounded-full text-lg
+                   bg-text-muted text-primary-light transition-colors duration-200 hover:bg-primary'
+      >
+        <RiNotification2Line />
+      </button>
+
+      <div className='flex items-center gap-2'>
+        <Image
+          src={src}
+          alt={alt}
+          height={height}
+          width={width}
+          className='rounded-full'
+        />
+        {/* اسم در موبایل مخفی می‌شود تا جا برای سرچ باز بماند */}
+        <span className='hidden sm:inline text-text-primary'>{name}</span>
       </div>
+    </div>
   )
 }
+

@@ -1,9 +1,10 @@
-'use client'
+"use client"
 
 import React from 'react'
 import Link from 'next/link'
 import Title from '@/components/layout/Title'
 import InterviewCalendar from '@/components/layout/dashboard/InterviewCalendar'
+import UpcomingInterviewProfile from './UpcomingInterviewProfile'
 
 interface InterviewSituationProps {
   href: string
@@ -16,9 +17,7 @@ export default function UpcomingInterview({ href }: InterviewSituationProps) {
       <div className="flex flex-col gap-8 px-4">
         <div className='flex flex-col gap-2'>
           <InterviewCalendar />
-          <div className="interviewProfil">
-            interview profile
-          </div>
+          <UpcomingInterviewProfile />
         </div>
         <Link href={href}>
           view scaduals

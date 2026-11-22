@@ -1,33 +1,88 @@
-import React from 'react'
-import SidebarMenuItem from './SidebarMenuItem'
-// import { LayoutDashboard, BriefcaseBusiness, CalendarDays, Settings } from "lucide-react";
-import { LuAlbum } from "react-icons/lu";
-import { AiFillRedditCircle } from "react-icons/ai";
-import { RxDashboard } from "react-icons/rx";
-import { VscGitStashApply } from "react-icons/vsc";
-import { BiGroup } from "react-icons/bi";
-import { IoCalendarNumberOutline , IoSettingsOutline } from "react-icons/io5";
-import { CiSettings } from "react-icons/ci";
+'use client'
 
-import { title } from 'process'
+import React, { useEffect } from 'react'
+import SidebarMenuItem from './SidebarMenuItem'
+import { useSidebar } from '@/context/ApplicationsContext'
+import { AiFillRedditCircle } from 'react-icons/ai'
+import { RxDashboard } from 'react-icons/rx'
+import { VscGitStashApply } from 'react-icons/vsc'
+import { BiGroup } from 'react-icons/bi'
+import { IoCalendarNumberOutline, IoSettingsOutline, IoClose } from 'react-icons/io5'
+
+const menuItems = [
+  { title: 'dashboard', icon: <RxDashboard />, href: '/' },
+  { title: 'application', icon: <VscGitStashApply />, href: '/Applications' },
+  { title: 'interview', icon: <BiGroup />, href: '/Interviews' },
+  { title: 'calendar', icon: <IoCalendarNumberOutline />, href: '/Calendar' },
+  { title: 'setting', icon: <IoSettingsOutline />, href: '/Setting' },
+]
+
+function Logo() {
+  return (
+    <div className="logo flex gap-1 text-primary-light items-center">
+      <span className='text-xl'><AiFillRedditCircle /></span>
+      <span className='font-logo font-bold'>ApplyFlow</span>
+    </div>
+  )
+}
 
 function Sidebar() {
-  return (
-    <aside className='sidebar w-[15%] h-screen sidebar-gradient '>
-      <div className="logo flex gap-1 text-primary-light items-center mt-6 ml-4">
-        <span className='text-xl'><AiFillRedditCircle /></span>
-        <span className='font-logo font-bold'>ApplyFlow</span>
-      </div>
+  const { open, closeSidebar } = useSidebar()
 
-      {/* menu */}
-      <nav className=' flex flex-col mt-10 ml-4'>
-        <SidebarMenuItem title='dashboard' icon={<RxDashboard />}  href='/' />
-        <SidebarMenuItem title='application' icon={<VscGitStashApply />} href='/Applications' />
-        <SidebarMenuItem title='interview' icon={<BiGroup />} href='/Interviews' />
-        <SidebarMenuItem title='calendar' icon={<IoCalendarNumberOutline />} href='/Calendar' />
-        <SidebarMenuItem title='setting' icon={<IoSettingsOutline />}  href='/Setting'/>
-      </nav>
-    </aside>
+  // close menu with Escape
+  useEffect(() => {
+    if (!open) return
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') closeSidebar()
+    }
+    window.addEventListener('keydown', onKeyDown)
+    return () => window.removeEventListener('keydown', onKeyDown)
+  }, [open, closeSidebar])
+
+  return (
+    <>
+      {/* desktop*/}
+      <aside className='sidebar hidden md:block w-[15%] h-full shrink-0 sidebar-gradient'>
+        <div className='mt-6 ml-4'>
+          <Logo />
+        </div>
+        <nav className='flex flex-col mt-10 ml-4'>
+          {menuItems.map((item) => (
+            <SidebarMenuItem key={item.href} {...item} />
+          ))}
+        </nav>
+      </aside>
+
+      <div
+        onClick={closeSidebar}
+        aria-hidden='true'
+        className={`md:hidden fixed inset-0 z-40 bg-black/30 transition-opacity duration-300 ${open ? 'opacity-100' : 'opacity-0 pointer-events-none'}`}
+      />
+
+      {/* mobile */}
+      <aside
+        aria-hidden={!open}
+        className={`md:hidden fixed inset-y-0 left-0 z-50 w-1/2 min-w-[240px] bg-primary backdrop-blur-xl border-r border-white/30 shadow-2xl transition-[transform,visibility] duration-300 ease-out ${open ? 'translate-x-0 visible' : '-translate-x-full invisible'}`}
+      >
+        <div className='flex items-center justify-between mt-6 mx-4'>
+          <Logo />
+          <button
+            type='button'
+            aria-label='Close menu'
+            onClick={closeSidebar}
+            className='text-2xl text-primary-light hover:text-white transition-colors'
+          >
+            <IoClose />
+          </button>
+        </div>
+
+        <nav className='flex flex-col mt-10 ml-4'>
+          {menuItems.map((item) => (
+            <SidebarMenuItem key={item.href} {...item} onClick={closeSidebar} />
+          ))}
+        </nav>
+      </aside>
+    </>
   )
 }
 

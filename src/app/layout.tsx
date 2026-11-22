@@ -2,10 +2,11 @@ import type { Metadata } from "next";
 import { Inter, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 
-import { ApplicationsProvider } from "@/context/ApplicationsContext";
+import { ApplicationsProvider, SidebarProvider } from "@/context/ApplicationsContext";
 
 import Header from '../components/layout/header/Header'
 import Sidebar from '../components/layout/sidebar/Sidebar'
+
 
 const inter = Inter({
   subsets: ["latin"],
@@ -31,13 +32,18 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       className={`h-full antialiased`}
     >
-      <body className={`${inter.variable} ${jakarta.variable} min-h-full flex w-full`}>
+      <body className={`${inter.variable} ${jakarta.variable} h-screen overflow-hidden flex w-full`}>
         <ApplicationsProvider>
-          <Sidebar />
-          <div className="flex flex-col w-[85%]">
-            <Header />
-            {children}
-          </div>
+          {/* Sidebar و Header هر دو باید داخل SidebarProvider باشند */}
+          <SidebarProvider>
+            <Sidebar />
+            <div className="flex flex-col w-[85%] min-w-0 flex-1">
+              <Header />
+              <main className="flex-1 overflow-y-auto px-4 sm:px-10 pb-10">
+                {children}
+              </main>
+            </div>
+          </SidebarProvider>
         </ApplicationsProvider>
 
       </body>

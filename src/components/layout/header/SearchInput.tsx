@@ -18,3 +18,4 @@ function SearchInput({ className = '', ...props }: SearchInputProps) {
 }
 
 export default SearchInput
+
