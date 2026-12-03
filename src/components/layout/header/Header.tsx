@@ -1,6 +1,5 @@
 'use client'
 
-import React from 'react'
 import { RxHamburgerMenu } from 'react-icons/rx'
 import Profile from './Profile'
 import SearchInput from './SearchInput'
@@ -19,8 +18,7 @@ function Header() {
           aria-label='Open menu'
           aria-expanded={open}
           onClick={openSidebar}
-          className='md:hidden flex h-10 w-10 shrink-0 items-center justify-center text-xl text-text-primary transition-transform duration-150 active:scale-95'
-        >
+          className='md:hidden flex h-10 w-10 shrink-0 items-center justify-center text-xl text-text-primary transition-transform duration-150 active:scale-95'>
           <RxHamburgerMenu />
         </button>
 

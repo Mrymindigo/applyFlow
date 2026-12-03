@@ -1,6 +1,5 @@
 'use client'
-
-import React, { useEffect } from 'react'
+import { useEffect } from 'react'
 import SidebarMenuItem from './SidebarMenuItem'
 import { useSidebar } from '@/context/ApplicationsContext'
 import { AiFillRedditCircle } from 'react-icons/ai'
@@ -11,10 +10,10 @@ import { IoCalendarNumberOutline, IoSettingsOutline, IoClose } from 'react-icons
 
 const menuItems = [
   { title: 'dashboard', icon: <RxDashboard />, href: '/' },
-  { title: 'application', icon: <VscGitStashApply />, href: '/Applications' },
-  { title: 'interview', icon: <BiGroup />, href: '/Interviews' },
-  { title: 'calendar', icon: <IoCalendarNumberOutline />, href: '/Calendar' },
-  { title: 'setting', icon: <IoSettingsOutline />, href: '/Setting' },
+  { title: 'application', icon: <VscGitStashApply />, href: '/applications' },
+  { title: 'interview', icon: <BiGroup />, href: '/interviews' },
+  { title: 'calendar', icon: <IoCalendarNumberOutline />, href: '/calendar' },
+  { title: 'setting', icon: <IoSettingsOutline />, href: '/setting' },
 ]
 
 function Logo() {

@@ -1,4 +1,8 @@
-import React from 'react'
+
+export const metadata = {
+  title: "ApplyFlow | Applications",
+};
+
 
 function page() {
   return (

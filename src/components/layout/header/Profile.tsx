@@ -16,8 +16,7 @@ export default function Profile({ src, alt, name, height, width }: HeaderProps) 
       <button
         type='button'
         aria-label='Notifications'
-        className='flex h-10 w-10 items-center justify-center rounded-full text-lg
-                   bg-text-muted text-primary-light transition-colors duration-200 hover:bg-primary'
+        className='flex h-10 w-10 items-center justify-center rounded-full text-lg bg-text-muted text-primary-light transition-colors duration-200 hover:bg-primary'
       >
         <RiNotification2Line />
       </button>

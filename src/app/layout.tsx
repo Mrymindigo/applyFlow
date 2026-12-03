@@ -22,8 +22,7 @@ const jakarta = Plus_Jakarta_Sans({
 
 export const metadata: Metadata = {
   title: "ApplyFlow | Job Application Tracker",
-  description:
-    "Organize your job applications and manage your career journey with ApplyFlow.",
+  description:"Organize your job applications and manage your career journey with ApplyFlow.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -34,7 +33,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       <body className={`${inter.variable} ${jakarta.variable} h-screen overflow-hidden flex w-full`}>
         <ApplicationsProvider>
-          {/* Sidebar و Header هر دو باید داخل SidebarProvider باشند */}
           <SidebarProvider>
             <Sidebar />
             <div className="flex flex-col w-[85%] min-w-0 flex-1">

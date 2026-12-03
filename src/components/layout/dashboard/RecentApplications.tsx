@@ -7,8 +7,8 @@ import { FiPlus } from "react-icons/fi";
 import { IoClose } from "react-icons/io5";
 
 import Title from "@/components/layout/Title";
-import ApplicationForm from '@/app/Applications/ApplicationForm'
-import ApplicationDetails from '@/app/Applications/ApplicationDetails'
+import ApplicationForm from '@/app/applications/ApplicationForm'
+import ApplicationDetails from '@/app/applications/ApplicationDetails'
 
 import {
   useApplications,
@@ -25,7 +25,7 @@ const statusStyles: Record<ApplicationStatus, string> = {
   Rejected: "bg-status-rejected-bg text-status-rejected",
 };
 
-// کلاس‌ها باید کامل نوشته بشن تا Tailwind پیداشون کنه
+
 const avatarColors = ["bg-avatar-1", "bg-avatar-2", "bg-avatar-3", "bg-avatar-4"];
 
 /* ---------- Helpers ---------- */
@@ -45,8 +45,7 @@ function formatDate(iso?: string) {
   });
 }
 
-// today فقط روی کلاینت و بعد از hydrate محاسبه میشه (روی سرور null برمیگرده)،
-// پس new Date() هیچ‌وقت در زمان prerender اجرا نمیشه.
+
 const subscribe = () => () => { };
 function useToday() {
   return useSyncExternalStore<string | null>(subscribe, todayISO, () => null);
