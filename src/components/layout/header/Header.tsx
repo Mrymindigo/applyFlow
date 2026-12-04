@@ -4,10 +4,13 @@ import { RxHamburgerMenu } from 'react-icons/rx'
 import Profile from './Profile'
 import SearchInput from './SearchInput'
 import SearchToggle from './SearchToggle'
+import LanguageSwitcher from './LanguageSwitcher'
 import { useSidebar } from '@/context/ApplicationsContext'
+import { useI18n } from '@/context/LocaleContext'
 
 function Header() {
   const { open, openSidebar } = useSidebar()
+  const { dict } = useI18n()
 
   return (
     <header className='header shrink-0 flex items-center justify-between gap-3 px-4 sm:px-8 my-6'>
@@ -31,7 +34,10 @@ function Header() {
         </div>
       </div>
 
-      <Profile src='/profile-photo.jpg' alt='profile photo' name='Maryam' width={40} height={40} />
+      <div className='flex shrink-0 items-center gap-3'>
+        <LanguageSwitcher />
+        <Profile src='/profile-photo.jpg' alt={dict.common.profilePhoto} name='Maryam' width={40} height={40} />
+      </div>
     </header>
   )
 }

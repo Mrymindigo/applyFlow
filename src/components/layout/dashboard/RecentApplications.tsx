@@ -1,48 +1,25 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState, useSyncExternalStore } from "react";
+import { useState, useSyncExternalStore } from "react";
 import { BsThreeDots } from "react-icons/bs";
 import { FiPlus } from "react-icons/fi";
-import { IoClose } from "react-icons/io5";
 
 import Title from "@/components/layout/Title";
-import ApplicationForm from '@/components/application/ApplicationForm'
-import ApplicationDetails from '@/components/application/ApplicationDetails'
-import {useApplications,} from "@/context/ApplicationsContext";
+import Modal from "@/shared/Modal";
+import ApplicationForm from "@/components/application/ApplicationForm";
+import ApplicationDetails from "@/components/application/ApplicationDetails";
+import StatusBadge from "@/components/application/StatusBadge";
+import { useApplications } from "@/context/ApplicationsContext";
+import { todayISO, formatDate } from "@/utils/date";
 
-import type { Applications, ApplicationStatus } from "@/types/applicatons";
+import type { Applications } from "@/types/applicatons";
 
 const MAX_VISIBLE = 4;
-
-const statusStyles: Record<ApplicationStatus, string> = {
-  Applied: "bg-status-applied-bg text-status-applied",
-  Interview: "bg-status-interview-bg text-status-interview",
-  Offer: "bg-status-offer-bg text-status-offer",
-  Rejected: "bg-status-rejected-bg text-status-rejected",
-};
-
 
 const avatarColors = ["bg-avatar-1", "bg-avatar-2", "bg-avatar-3", "bg-avatar-4"];
 
 /* ---------- Helpers ---------- */
-function todayISO() {
-  const d = new Date();
-  const m = String(d.getMonth() + 1).padStart(2, "0");
-  const day = String(d.getDate()).padStart(2, "0");
-  return `${d.getFullYear()}-${m}-${day}`;
-}
-
-function formatDate(iso?: string) {
-  if (!iso) return "—";
-  return new Date(iso + "T00:00:00").toLocaleDateString("en-US", {
-    month: "short",
-    day: "numeric",
-    year: "numeric",
-  });
-}
-
-
 const subscribe = () => () => { };
 function useToday() {
   return useSyncExternalStore<string | null>(subscribe, todayISO, () => null);
@@ -51,50 +28,6 @@ function useToday() {
 function groupLabel(iso: string | undefined, today: string | null) {
   if (!iso) return "Earlier";
   return today && iso === today ? "Today" : formatDate(iso);
-}
-
-/* ---------- Modal ---------- */
-function Modal({
-  title,
-  onClose,
-  children,
-}: {
-  title: string;
-  onClose: () => void;
-  children: React.ReactNode;
-}) {
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && onClose();
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [onClose]);
-
-  return (
-    <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4"
-      onClick={onClose}
-      role="dialog"
-      aria-modal="true"
-      aria-label={title}
-    >
-      <div
-        className="w-full max-w-md rounded-3xl bg-background p-6 shadow-[0_8px_30px_rgba(139,92,246,0.18)]"
-        onClick={(e) => e.stopPropagation()}
-      >
-        <div className="mb-4 flex items-center justify-between">
-          <h3 className="text-lg font-bold text-text-primary">{title}</h3>
-          <button
-            onClick={onClose}
-            aria-label="Close"
-            className="rounded-full p-1 text-text-secondary hover:bg-black/5"
-          >
-            <IoClose size={22} />
-          </button>
-        </div>
-        {children}
-      </div>
-    </div>
-  );
 }
 
 /* ---------- Main component ---------- */
@@ -159,11 +92,7 @@ export default function RecentApplications() {
                       </p>
                     </div>
 
-                    <span
-                      className={`shrink-0 rounded-full px-3 py-1 text-xs font-medium ${statusStyles[app.status]}`}
-                    >
-                      {app.status}
-                    </span>
+                    <StatusBadge status={app.status} />
 
                     <button
                       onClick={() => setSelected(app)}
@@ -189,36 +118,9 @@ export default function RecentApplications() {
 
       {/* Details modal */}
       {selected && (
-        <ApplicationDetails title="Application details" onClose={() => setSelected(null)}>
-          <dl className="flex flex-col gap-3 text-sm">
-            {[
-              ["Position", selected.title || "—"],
-              ["Company", selected.company],
-              ["Type", selected.type || "—"],
-              ["Location", selected.location || "—"],
-              ["Applied on", formatDate(selected.appliedAt)],
-            ].map(([k, v]) => (
-              <div key={k} className="flex justify-between gap-4">
-                <dt className="text-text-secondary">{k}</dt>
-                <dd className="text-right font-medium text-text-primary">{v}</dd>
-              </div>
-            ))}
-            <div className="flex items-center justify-between gap-4">
-              <dt className="text-text-secondary">Status</dt>
-              <dd>
-                <span className={`rounded-full px-3 py-1 text-xs font-medium ${statusStyles[selected.status]}`}>
-                  {selected.status}
-                </span>
-              </dd>
-            </div>
-            {selected.notes && (
-              <div>
-                <dt className="mb-1 text-text-secondary">Notes</dt>
-                <dd className="text-text-primary">{selected.notes}</dd>
-              </div>
-            )}
-          </dl>
-        </ApplicationDetails>
+        <Modal title="Application details" onClose={() => setSelected(null)}>
+          <ApplicationDetails application={selected} />
+        </Modal>
       )}
 
       {/* Add application modal */}
@@ -237,5 +139,7 @@ export default function RecentApplications() {
     </section>
   );
 }
+
+
 
 

@@ -98,6 +98,11 @@ body {
   font-family: var(--font-inter), Arial, sans-serif;
 }
 
+/* Persian: Vazirmatn first, Inter as fallback for Latin text */
+html[lang="fa"] body {
+  font-family: var(--font-vazir), var(--font-inter), Arial, sans-serif;
+}
+
 .sidebar-gradient {
   background: linear-gradient(160deg,
       var(--sidebar-start) 0%,
@@ -122,10 +127,3 @@ body {
       #FFFFFF;
   }
 }
-
-/* @media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-} */

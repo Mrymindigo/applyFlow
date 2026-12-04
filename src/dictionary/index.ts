@@ -1,5 +1,5 @@
-import { Locale } from '@/types/enums/Local';
-import { en}  from './en';
+import { Locale } from '../types/enums/Local';
+import { en } from './en';
 import { fa } from './fa';
 import type { Dictionary } from './fa';
 
