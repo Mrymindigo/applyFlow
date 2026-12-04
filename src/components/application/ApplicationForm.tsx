@@ -3,11 +3,7 @@
 
 import React from 'react'
 import { useState } from 'react';
-
-import {
-  type NewApplication,
-  type ApplicationStatus,
-} from "@/context/ApplicationsContext";
+import type {NewApplication, ApplicationStatus} from "@/types/applicatons";
 
 const STATUSES: ApplicationStatus[] = ["Applied", "Interview", "Offer", "Rejected"];
 

@@ -10,40 +10,16 @@ import {
     type ReactNode,
 } from "react";
 
-export type ApplicationStatus =
-    | "Applied"
-    | "Interview"
-    | "Rejected"
-    | "Offer";
+import type {
+    Applications,
+    NewApplication,
+    SidebarContextValue,
+    ApplicationsContextType
+} from "@/types/applicatons";
 
-export interface Applications {
-    id: number;
-    company: string;
-    status: ApplicationStatus;
-    // فیلدهای جدید (اختیاری تا کدهای قبلی خراب نشن)
-    title?: string;
-    type?: string;
-    location?: string;
-    appliedAt?: string; // YYYY-MM-DD
-    notes?: string;
-}
 
-export type NewApplication = Omit<Applications, "id">;
 
-interface SidebarContextValue {
-    open: boolean
-    openSidebar: () => void
-    closeSidebar: () => void
-}
 const SidebarContext = createContext<SidebarContextValue | null>(null)
-
-interface ApplicationsContextType {
-    applications: Applications[];
-    setApplications: React.Dispatch<
-        React.SetStateAction<Applications[]>
-    >;
-    addApplication: (data: NewApplication) => void;
-}
 
 const ApplicationsContext =
     createContext<ApplicationsContextType | null>(null);

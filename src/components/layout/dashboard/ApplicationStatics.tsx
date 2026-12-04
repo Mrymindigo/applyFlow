@@ -5,10 +5,7 @@ import { MdOutlineMarkEmailRead } from "react-icons/md";
 import { RiVideoOnAiFill } from "react-icons/ri";
 
 import { useApplications } from "@/context/ApplicationsContext";
-import {
-    getTotalApplications,
-    getTotalInterviews,
-} from "@/utils/ApplicationStats";
+import {getTotalApplications,getTotalInterviews} from "@/utils/ApplicationStats";
 
 export default function ApplicationStatics() {
     const { applications } = useApplications();

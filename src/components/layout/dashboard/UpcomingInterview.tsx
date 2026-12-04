@@ -1,14 +1,11 @@
 "use client"
 
-import React from 'react'
 import Link from 'next/link'
 import Title from '@/components/layout/Title'
 import InterviewCalendar from '@/components/layout/dashboard/InterviewCalendar'
 import UpcomingInterviewProfile from './UpcomingInterviewProfile'
+import type {InterviewSituationProps} from '@/types/interviews'
 
-interface InterviewSituationProps {
-  href: string
-}
 
 export default function UpcomingInterview({ href }: InterviewSituationProps) {
   return (

@@ -1,14 +1,8 @@
 'use client'
 
 import Link from 'next/link'
-import React from 'react'
+import type { SidebarMenuItemProps} from '@/types/sidebar'
 
-interface SidebarMenuItemProps {
-  title: string,
-  icon: React.ReactNode,
-  href: string,
-  onClick?: () => void
-}
 
 function SidebarMenuItem({ title, icon, href, onClick }: SidebarMenuItemProps) {
   return (

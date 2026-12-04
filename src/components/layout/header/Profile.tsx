@@ -1,16 +1,9 @@
-import React from 'react'
 import Image from 'next/image'
 import { RiNotification2Line } from 'react-icons/ri'
+import type { ProfileProps } from '@/types/profile'
 
-interface HeaderProps {
-  src: string,
-  alt: string,
-  height: number,
-  width: number,
-  name: string
-}
 
-export default function Profile({ src, alt, name, height, width }: HeaderProps) {
+export default function Profile({ src, alt, name, height, width }: ProfileProps) {
   return (
     <div className='flex shrink-0 items-center gap-3'>
       <button
@@ -29,7 +22,7 @@ export default function Profile({ src, alt, name, height, width }: HeaderProps) 
           width={width}
           className='rounded-full'
         />
-        {/* اسم در موبایل مخفی می‌شود تا جا برای سرچ باز بماند */}
+        {/* hide name in mobile mode */}
         <span className='hidden sm:inline text-text-primary'>{name}</span>
       </div>
     </div>

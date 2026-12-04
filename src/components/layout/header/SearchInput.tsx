@@ -1,7 +1,6 @@
 import React from 'react'
 import { IoSearchOutline } from 'react-icons/io5'
-
-type SearchInputProps = React.InputHTMLAttributes<HTMLInputElement>
+import type { SearchInputProps } from '@/types/searchBox'
 
 function SearchInput({ className = '', ...props }: SearchInputProps) {
   return (

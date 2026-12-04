@@ -2,8 +2,8 @@
 
 import React, { useEffect, useRef, useState } from 'react'
 import { IoSearchOutline } from 'react-icons/io5'
+import type { SearchToggleProps } from '@/types/searchBox'
 
-type SearchToggleProps = React.InputHTMLAttributes<HTMLInputElement>
 
 function SearchToggle({ className = '', ...props }: SearchToggleProps) {
   const [open, setOpen] = useState(false)

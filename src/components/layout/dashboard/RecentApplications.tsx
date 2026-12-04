@@ -7,14 +7,11 @@ import { FiPlus } from "react-icons/fi";
 import { IoClose } from "react-icons/io5";
 
 import Title from "@/components/layout/Title";
-import ApplicationForm from '@/app/applications/ApplicationForm'
-import ApplicationDetails from '@/app/applications/ApplicationDetails'
+import ApplicationForm from '@/components/application/ApplicationForm'
+import ApplicationDetails from '@/components/application/ApplicationDetails'
+import {useApplications,} from "@/context/ApplicationsContext";
 
-import {
-  useApplications,
-  type Applications,
-  type ApplicationStatus,
-} from "@/context/ApplicationsContext";
+import type { Applications, ApplicationStatus } from "@/types/applicatons";
 
 const MAX_VISIBLE = 4;
 

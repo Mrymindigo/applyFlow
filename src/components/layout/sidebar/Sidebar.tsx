@@ -1,12 +1,12 @@
 'use client'
 import { useEffect } from 'react'
-import SidebarMenuItem from './SidebarMenuItem'
-import { useSidebar } from '@/context/ApplicationsContext'
 import { AiFillRedditCircle } from 'react-icons/ai'
 import { RxDashboard } from 'react-icons/rx'
 import { VscGitStashApply } from 'react-icons/vsc'
 import { BiGroup } from 'react-icons/bi'
 import { IoCalendarNumberOutline, IoSettingsOutline, IoClose } from 'react-icons/io5'
+import SidebarMenuItem from './SidebarMenuItem'
+import { useSidebar } from '@/context/ApplicationsContext'
 
 const menuItems = [
   { title: 'dashboard', icon: <RxDashboard />, href: '/' },
