@@ -1,5 +1,5 @@
 
-import type { Applications } from "@/context/ApplicationsContext";
+import type { Applications } from "@/types/applicatons";
 
 export function getTotalApplications(
     applications: Applications[]
