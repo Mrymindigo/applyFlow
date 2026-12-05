@@ -4,7 +4,7 @@ import {
     type ApplicationStatus,
     type Interview,
     type StatusChange,
-} from "@/types/applicatons";
+} from "@/types/applications";
 import { newId } from "@/utils/id";
 import { todayISO } from "@/utils/date";
 

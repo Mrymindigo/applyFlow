@@ -69,6 +69,7 @@ export const en: Dictionary = {
             viewAll: "View all applications",
             empty: "No applications yet.",
             loadDemo: "Load sample data",
+            earlier: "Earlier",
         },
         next: {
             title: "Next steps",
@@ -77,6 +78,7 @@ export const en: Dictionary = {
             overdue: "Follow-up overdue",
             empty: "Nothing to follow up on right now.",
             viewAll: "View applications",
+            noDate: "No interview date set yet",
         },
     },
     applications: {

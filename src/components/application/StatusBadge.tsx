@@ -1,4 +1,7 @@
-import type { ApplicationStatus } from "@/types/applicatons";
+"use client";
+
+import { useI18n } from "@/context/LocaleContext";
+import type { ApplicationStatus } from "@/types/applications";
 
 const statusStyles: Record<ApplicationStatus, string> = {
   Applied: "bg-status-applied-bg text-status-applied",
@@ -8,11 +11,12 @@ const statusStyles: Record<ApplicationStatus, string> = {
 };
 
 export default function StatusBadge({ status }: { status: ApplicationStatus }) {
+  const { dict } = useI18n();
   return (
     <span
       className={`shrink-0 rounded-full px-3 py-1 text-xs font-medium ${statusStyles[status]}`}
     >
-      {status}
+      {dict.status[status]}
     </span>
   );
 }

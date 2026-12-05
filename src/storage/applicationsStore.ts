@@ -1,4 +1,4 @@
-import type { Applications } from "@/types/applicatons";
+import type { Applications } from "@/types/applications";
 import { normalizeApplication } from "@/validation/application";
 
 /**

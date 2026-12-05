@@ -17,13 +17,14 @@ import type {
     NewApplication,
     SidebarContextValue,
     ApplicationsContextType
-} from "@/types/applicatons";
+} from "@/types/applications";
 import {
     getServerSnapshot,
     getSnapshot,
     setApplications,
     subscribe,
 } from "@/storage/applicationsStore";
+import { createDemoApplications } from "@/storage/demoData";
 import { newId } from "@/utils/id";
 import { todayISO } from "@/utils/date";
 
@@ -63,9 +64,13 @@ export function useApplications(): ApplicationsContextType {
         );
     }, []);
 
+    const loadDemoData = useCallback(() => {
+        setApplications([...createDemoApplications(todayISO()), ...getSnapshot()]);
+    }, []);
+
     return useMemo(
-        () => ({ applications, isLoaded, addApplication, updateStatus }),
-        [applications, isLoaded, addApplication, updateStatus]
+        () => ({ applications, isLoaded, addApplication, updateStatus, loadDemoData }),
+        [applications, isLoaded, addApplication, updateStatus, loadDemoData]
     );
 }
 

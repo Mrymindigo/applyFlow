@@ -57,4 +57,6 @@ export interface ApplicationsContextType {
     isLoaded: boolean;
     addApplication: (data: NewApplication) => void;
     updateStatus: (id: string, status: ApplicationStatus) => void;
+    /** Adds sample applications (dates relative to today) so the app can be tried without typing. */
+    loadDemoData: () => void;
 }

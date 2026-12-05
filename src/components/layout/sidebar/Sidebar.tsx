@@ -7,14 +7,8 @@ import { BiGroup } from 'react-icons/bi'
 import { IoCalendarNumberOutline, IoSettingsOutline, IoClose } from 'react-icons/io5'
 import SidebarMenuItem from './SidebarMenuItem'
 import { useSidebar } from '@/context/ApplicationsContext'
+import { useI18n } from '@/context/LocaleContext'
 
-const menuItems = [
-  { title: 'dashboard', icon: <RxDashboard />, href: '/' },
-  { title: 'application', icon: <VscGitStashApply />, href: '/applications' },
-  { title: 'interview', icon: <BiGroup />, href: '/interviews' },
-  { title: 'calendar', icon: <IoCalendarNumberOutline />, href: '/calendar' },
-  { title: 'setting', icon: <IoSettingsOutline />, href: '/setting' },
-]
 
 function Logo() {
   return (
@@ -27,6 +21,15 @@ function Logo() {
 
 function Sidebar() {
   const { open, closeSidebar } = useSidebar()
+  const { dict } = useI18n()
+
+  const menuItems = [
+    { title: dict.nav.dashboard, icon: <RxDashboard />, href: '/' },
+    { title: dict.nav.applications, icon: <VscGitStashApply />, href: '/applications' },
+    { title: dict.nav.interviews, icon: <BiGroup />, href: '/interviews' },
+    { title: dict.nav.calendar, icon: <IoCalendarNumberOutline />, href: '/calendar' },
+    { title: dict.nav.settings, icon: <IoSettingsOutline />, href: '/setting' },
+  ]
 
   // close menu with Escape
   useEffect(() => {
@@ -61,7 +64,7 @@ function Sidebar() {
       {/* mobile */}
       <aside
         aria-hidden={!open}
-        className={`md:hidden fixed inset-y-0 left-0 z-50 w-1/2 min-w-[240px] bg-primary backdrop-blur-xl border-r border-white/30 shadow-2xl transition-[transform,visibility] duration-300 ease-out ${open ? 'translate-x-0 visible' : '-translate-x-full invisible'}`}
+        className={`md:hidden fixed inset-y-0 left-0 z-50 w-1/2 min-w-60 bg-primary backdrop-blur-xl border-r border-white/30 shadow-2xl transition-[transform,visibility] duration-300 ease-out ${open ? 'translate-x-0 visible' : '-translate-x-full invisible'}`}
       >
         <div className='flex items-center justify-between mt-6 mx-4'>
           <Logo />
