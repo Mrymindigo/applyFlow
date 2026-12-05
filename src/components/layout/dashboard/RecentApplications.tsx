@@ -19,6 +19,12 @@ const MAX_VISIBLE = 4;
 
 const avatarColors = ["bg-avatar-1", "bg-avatar-2", "bg-avatar-3", "bg-avatar-4"];
 
+/** Same company, same colour: derived from the name instead of a numeric id. */
+function avatarColor(company: string) {
+  const sum = [...company].reduce((n, ch) => n + ch.charCodeAt(0), 0);
+  return avatarColors[sum % avatarColors.length];
+}
+
 /* ---------- Helpers ---------- */
 const subscribe = () => () => { };
 function useToday() {
@@ -32,7 +38,7 @@ function groupLabel(iso: string | undefined, today: string | null) {
 
 /* ---------- Main component ---------- */
 export default function RecentApplications() {
-  const { applications, addApplication } = useApplications();
+  const { applications, isLoaded, addApplication } = useApplications();
   const [selected, setSelected] = useState<Applications | null>(null);
   const [showForm, setShowForm] = useState(false);
   const [formDate, setFormDate] = useState("");
@@ -40,7 +46,7 @@ export default function RecentApplications() {
 
   // جدیدترین‌ها اول، فقط ۴ تا
   const visible = [...applications]
-    .sort((a, b) => (b.appliedAt ?? "").localeCompare(a.appliedAt ?? "") || b.id - a.id)
+    .sort((a, b) => (b.appliedAt ?? "").localeCompare(a.appliedAt ?? "") || b.createdAt.localeCompare(a.createdAt))
     .slice(0, MAX_VISIBLE);
 
   const groups = visible.reduce<Record<string, Applications[]>>((acc, app) => {
@@ -65,7 +71,10 @@ export default function RecentApplications() {
       </div>
 
       {/* List */}
-      {visible.length === 0 ? (
+      {!isLoaded ? (
+        // Avoid flashing the empty message before localStorage has been read.
+        <div className="h-40" aria-hidden="true" />
+      ) : visible.length === 0 ? (
         <p className="py-8 text-center text-sm text-text-secondary">
           No applications yet. Click “Add application” to create your first one.
         </p>
@@ -78,7 +87,7 @@ export default function RecentApplications() {
                 {items.map((app) => (
                   <li key={app.id} className="flex items-center gap-3 py-3">
                     <div
-                      className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full font-bold text-text-primary ${avatarColors[app.id % avatarColors.length]}`}
+                      className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full font-bold text-text-primary ${avatarColor(app.company)}`}
                     >
                       {app.company.charAt(0).toUpperCase()}
                     </div>
@@ -139,7 +148,5 @@ export default function RecentApplications() {
     </section>
   );
 }
-
-
 
 

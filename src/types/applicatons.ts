@@ -1,14 +1,37 @@
-export type ApplicationStatus =
-    | "Applied"
-    | "Interview"
-    | "Rejected"
-    | "Offer";
+export const APPLICATION_STATUSES = [
+    "Applied",
+    "Interview",
+    "Offer",
+    "Rejected",
+] as const;
+
+export type ApplicationStatus = (typeof APPLICATION_STATUSES)[number];
+
+/** One entry of an application's timeline. `at` is a date: YYYY-MM-DD. */
+export interface StatusChange {
+    status: ApplicationStatus;
+    at: string;
+}
+
+/** A scheduled interview. `at` is local date and time: YYYY-MM-DDTHH:mm. */
+export interface Interview {
+    id: string;
+    at: string;
+    kind?: string;
+    link?: string;
+    notes?: string;
+}
 
 export interface Applications {
-    id: number;
+    id: string;
     company: string;
+    /** Current status. Always equal to the last entry of statusHistory. */
     status: ApplicationStatus;
-    // فیلدهای جدید (اختیاری تا کدهای قبلی خراب نشن)
+    /** When the record was created (ISO timestamp), used for stable ordering. */
+    createdAt: string;
+    /** Every status the application has been in, oldest first. */
+    statusHistory: StatusChange[];
+    interviews: Interview[];
     title?: string;
     type?: string;
     location?: string;
@@ -16,7 +39,11 @@ export interface Applications {
     notes?: string;
 }
 
-export type NewApplication = Omit<Applications, "id">;
+/** What the form provides; id, history and timestamps are added by the store. */
+export type NewApplication = Omit<
+    Applications,
+    "id" | "createdAt" | "statusHistory" | "interviews"
+>;
 
 export interface SidebarContextValue {
     open: boolean
@@ -26,8 +53,8 @@ export interface SidebarContextValue {
 
 export interface ApplicationsContextType {
     applications: Applications[];
-    setApplications: React.Dispatch<
-        React.SetStateAction<Applications[]>
-    >;
+    /** False on the server and during hydration; true once localStorage has been read. */
+    isLoaded: boolean;
     addApplication: (data: NewApplication) => void;
+    updateStatus: (id: string, status: ApplicationStatus) => void;
 }

@@ -4,7 +4,7 @@ import { cookies } from "next/headers";
 import "./globals.css";
 import { Inter, Plus_Jakarta_Sans, Vazirmatn } from "next/font/google";
 
-import { ApplicationsProvider, SidebarProvider } from "@/context/ApplicationsContext";
+import { SidebarProvider } from "@/context/ApplicationsContext";
 import { LocaleProvider } from "@/context/LocaleContext";
 import { dictionaries } from "@/dictionary";
 import { LOCALE_COOKIE, localeDir, resolveLocale } from "@/dictionary/config";
@@ -61,7 +61,6 @@ export default async function RootLayout({
         className={`${inter.variable} ${jakarta.variable} ${vazir.variable} min-h-screen w-full min-w-0 flex`}
       >
         <LocaleProvider initialLocale={locale}>
-          <ApplicationsProvider>
             <SidebarProvider>
               <Sidebar />
               <div className="flex flex-1 min-w-0 min-h-0 flex-col">
@@ -72,7 +71,6 @@ export default async function RootLayout({
                 </main>
               </div>
             </SidebarProvider>
-          </ApplicationsProvider>
         </LocaleProvider>
       </body>
     </html>

@@ -7,84 +7,66 @@ import {
     useState,
     useCallback,
     useMemo,
+    useSyncExternalStore,
     type ReactNode,
 } from "react";
 
 import type {
     Applications,
+    ApplicationStatus,
     NewApplication,
     SidebarContextValue,
     ApplicationsContextType
 } from "@/types/applicatons";
+import {
+    getServerSnapshot,
+    getSnapshot,
+    setApplications,
+    subscribe,
+} from "@/storage/applicationsStore";
+import { newId } from "@/utils/id";
+import { todayISO } from "@/utils/date";
 
 
 
 const SidebarContext = createContext<SidebarContextValue | null>(null)
 
-const ApplicationsContext =
-    createContext<ApplicationsContextType | null>(null);
+/**
+ * Applications live in a localStorage-backed external store (see storage/applicationsStore.ts),
+ * so no Provider is needed: any component can call this hook.
+ * (This file will be split into hooks/ and context/ in a later cleanup commit.)
+ */
+const subscribeNoop = () => () => { };
 
-export function ApplicationsProvider({
-    children,
-}: {
-    children: ReactNode;
-}) {
-    const [applications, setApplications] = useState<Applications[]>([
-        {
-            id: 1,
-            company: "Google",
-            status: "Applied",
-            title: "Front-End Developer",
-            type: "Full-Time",
-            location: "Remote",
-            appliedAt: "2026-11-14",
-        },
-        {
-            id: 2,
-            company: "Meta",
-            status: "Interview",
-            title: "React Engineer",
-            type: "Full-Time",
-            location: "London, UK",
-            appliedAt: "2026-11-12",
-        },
-        {
-            id: 3,
-            company: "Amazon",
-            status: "Applied",
-            title: "UI Engineer",
-            type: "Contract",
-            location: "Berlin, Germany",
-            appliedAt: "2026-11-10",
-        },
-    ]);
+export function useApplications(): ApplicationsContextType {
+    const applications = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
+    const isLoaded = useSyncExternalStore(subscribeNoop, () => true, () => false);
 
-    const addApplication = (data: NewApplication) => {
-        setApplications((prev) => [
-            { ...data, id: Math.max(0, ...prev.map((a) => a.id)) + 1 },
-            ...prev,
-        ]);
-    };
+    const addApplication = useCallback((data: NewApplication) => {
+        const application: Applications = {
+            ...data,
+            id: newId(),
+            createdAt: new Date().toISOString(),
+            statusHistory: [{ status: data.status, at: data.appliedAt || todayISO() }],
+            interviews: [],
+        };
+        setApplications([application, ...getSnapshot()]);
+    }, []);
 
-    return (
-        <ApplicationsContext.Provider
-            value={{ applications, setApplications, addApplication }}
-        >
-            {children}
-        </ApplicationsContext.Provider>
-    );
-}
-
-export function useApplications() {
-    const context = useContext(ApplicationsContext);
-
-    if (!context) {
-        throw new Error(
-            "useApplications must be used within ApplicationsProvider"
+    const updateStatus = useCallback((id: string, status: ApplicationStatus) => {
+        setApplications(
+            getSnapshot().map((a) =>
+                a.id === id && a.status !== status
+                    ? { ...a, status, statusHistory: [...a.statusHistory, { status, at: todayISO() }] }
+                    : a
+            )
         );
-    }
+    }, []);
 
-    return context;
+    return useMemo(
+        () => ({ applications, isLoaded, addApplication, updateStatus }),
+        [applications, isLoaded, addApplication, updateStatus]
+    );
 }
 
 

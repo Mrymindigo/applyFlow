@@ -3,9 +3,7 @@
 
 import React from 'react'
 import { useState } from 'react';
-import type {NewApplication, ApplicationStatus} from "@/types/applicatons";
-
-const STATUSES: ApplicationStatus[] = ["Applied", "Interview", "Offer", "Rejected"];
+import { APPLICATION_STATUSES, type NewApplication } from "@/types/applicatons";
 
 function ApplicationForm({
     defaultDate,
@@ -71,7 +69,7 @@ function ApplicationForm({
                 <div>
                     <label className={label}>Status</label>
                     <select className={input} value={form.status} onChange={set("status")}>
-                        {STATUSES.map((s) => (
+                        {APPLICATION_STATUSES.map((s) => (
                             <option key={s}>{s}</option>
                         ))}
                     </select>

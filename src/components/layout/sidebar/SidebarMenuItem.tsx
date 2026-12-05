@@ -1,7 +1,7 @@
 'use client'
 
 import Link from 'next/link'
-import type { SidebarMenuItemProps} from '@/types/sidebar'
+import type { SidebarMenuItemProps } from '@/types/sidebar'
 
 
 function SidebarMenuItem({ title, icon, href, onClick }: SidebarMenuItemProps) {
@@ -9,7 +9,8 @@ function SidebarMenuItem({ title, icon, href, onClick }: SidebarMenuItemProps) {
     <Link
       href={href}
       onClick={onClick}
-      className={`sidebar-item flex gap-2 items-center p-2 text-primary-light cursor-pointer rounded-l-full hover:bg-background hover:text-primary`}
+      // aria-current={active ? "page" : undefined}
+      className={`sidebar-item flex gap-2 items-center p-2 text-primary-light cursor-pointer rounded-s-full hover:bg-background hover:text-primary`}
     >
       {icon}
       <span>{title}</span>

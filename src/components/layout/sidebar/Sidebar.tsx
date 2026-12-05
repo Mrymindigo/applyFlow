@@ -41,11 +41,11 @@ function Sidebar() {
   return (
     <>
       {/* desktop*/}
-      <aside className='sidebar hidden md:block sticky top-0 h-screen w-60 shrink-0 self-start sidebar-gradient px-4'>
-        <div className='mt-6 ml-4'>
+      <aside className='sidebar hidden md:block sticky top-0 h-screen w-60 shrink-0 self-start sidebar-gradient ps-4'>
+        <div className='mt-6'>
           <Logo />
         </div>
-        <nav className='flex flex-col mt-10 ml-4'>
+        <nav className='flex flex-col mt-10'>
           {menuItems.map((item) => (
             <SidebarMenuItem key={item.href} {...item} />
           ))}
