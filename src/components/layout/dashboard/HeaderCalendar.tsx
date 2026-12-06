@@ -7,7 +7,7 @@ import { FiCalendar, FiChevronDown } from "react-icons/fi";
 import "@daypicker/react/style.css";
 
 import { useI18n } from "@/context/LocaleContext";
-import { Locale } from "@/types/enums/Local";
+import { Locale } from "@/types/enums/Locale";
 import { formatDateObject } from "@/utils/date";
 
 export default function HeaderCalendar() {

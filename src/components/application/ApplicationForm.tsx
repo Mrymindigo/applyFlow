@@ -3,13 +3,14 @@
 import React from 'react'
 import { useState } from 'react';
 import { useI18n } from '@/context/LocaleContext';
+import DateInput from '@/components/application/DateInput';
 import { APPLICATION_STATUSES, type NewApplication } from "@/types/applications";
 
 const JOB_TYPES = ["Full-Time", "Part-Time", "Contract", "Internship"] as const;
 
 const labelClass = "mb-1 block text-xs font-medium text-text-secondary";
 const inputClass =
-    "w-full rounded-xl border border-black/10 bg-white px-3 py-2 text-sm text-text-primary outline-none focus:border-[#8B5CF6] focus:ring-2 focus:ring-[#8B5CF6]/20";
+    "w-full rounded-xl border border-black/10 bg-white px-3 py-2 text-sm text-text-primary outline-none focus:border-primary focus:ring-2 focus:ring-primary/20";
 
 /** A <label> that wraps its input, so clicking the text focuses the field and screen readers announce it. */
 function Field({ label, children }: { label: string; children: React.ReactNode }) {
@@ -22,11 +23,16 @@ function Field({ label, children }: { label: string; children: React.ReactNode }
 }
 
 function ApplicationForm({
+    initial,
     defaultDate,
+    submitLabel,
     onSubmit,
     onCancel,
 }: {
+    /** Pass the existing values to edit an application; leave out to create a new one. */
+    initial?: NewApplication;
     defaultDate: string;
+    submitLabel?: string;
     onSubmit: (data: NewApplication) => void;
     onCancel: () => void;
 }) {
@@ -34,13 +40,13 @@ function ApplicationForm({
     const f = dict.form;
 
     const [form, setForm] = useState<NewApplication>({
-        title: "",
-        company: "",
-        type: "Full-Time",
-        location: "",
-        status: "Applied",
-        appliedAt: defaultDate,
-        notes: "",
+        title: initial?.title ?? "",
+        company: initial?.company ?? "",
+        type: initial?.type ?? "Full-Time",
+        location: initial?.location ?? "",
+        status: initial?.status ?? "Applied",
+        appliedAt: initial?.appliedAt ?? defaultDate,
+        notes: initial?.notes ?? "",
     });
 
     const set =
@@ -81,15 +87,21 @@ function ApplicationForm({
                 </Field>
             </div>
             <div className="grid grid-cols-2 gap-3">
+                {/* Not a <Field>: a <label> around a popup would re-trigger the button on every click inside it */}
+                <div>
+                    <span className={labelClass}>{f.appliedAt}</span>
+                    <DateInput
+                        className={inputClass}
+                        value={form.appliedAt ?? ""}
+                        onChange={(iso) => setForm((prev) => ({ ...prev, appliedAt: iso }))}
+                    />
+                </div>
                 <Field label={f.status}>
                     <select className={inputClass} value={form.status} onChange={set("status")}>
                         {APPLICATION_STATUSES.map((s) => (
                             <option key={s} value={s}>{dict.status[s]}</option>
                         ))}
                     </select>
-                </Field>
-                <Field label={f.appliedAt}>
-                    <input type="date" required className={inputClass} value={form.appliedAt} onChange={set("appliedAt")} />
                 </Field>
             </div>
             <Field label={f.notes}>
@@ -105,9 +117,9 @@ function ApplicationForm({
                 </button>
                 <button
                     type="submit"
-                    className="rounded-full bg-[#8B5CF6] px-5 py-2 text-sm font-medium text-white hover:bg-[#7c4de8]"
+                    className="rounded-full bg-primary px-5 py-2 text-sm font-medium text-white hover:bg-primary-hover"
                 >
-                    {f.save}
+                    {submitLabel ?? f.save}
                 </button>
             </div>
         </form>

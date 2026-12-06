@@ -1,13 +1,13 @@
 
 import type { Metadata } from "next";
-import { cookies } from "next/headers";
 import "./globals.css";
 import { Inter, Plus_Jakarta_Sans, Vazirmatn } from "next/font/google";
 
 import { SidebarProvider } from "@/context/ApplicationsContext";
 import { LocaleProvider } from "@/context/LocaleContext";
 import { dictionaries } from "@/dictionary";
-import { LOCALE_COOKIE, localeDir, resolveLocale } from "@/dictionary/config";
+import { localeDir } from "@/dictionary/config";
+import { getLocale } from "@/dictionary/server";
 
 import Header from "../components/layout/header/Header";
 import Sidebar from "../components/layout/sidebar/Sidebar";
@@ -33,10 +33,6 @@ const vazir = Vazirmatn({
   display: "swap",
 });
 
-async function getLocale() {
-  const store = await cookies();
-  return resolveLocale(store.get(LOCALE_COOKIE)?.value);
-}
 
 export async function generateMetadata(): Promise<Metadata> {
   const { meta } = dictionaries[await getLocale()];

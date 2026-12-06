@@ -28,7 +28,7 @@ function JobAppliedChart() {
     const rate = getInterviewRate(applications);
 
     const data = [
-        { name: c.interviewed, value: interviewed, color: "#A78BFA" },
+        { name: c.interviewed, value: interviewed, color: '#7C3AED' },
         { name: c.notInterviewed, value: total - interviewed, color: "#BFDBFE" },
     ];
 

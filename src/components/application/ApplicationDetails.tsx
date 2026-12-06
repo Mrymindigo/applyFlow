@@ -47,7 +47,7 @@ export default function ApplicationDetails({
       )}
 
       {/* Status history, newest first */}
-      <div className="border-t border-black/5 pt-3">
+      <div className="border-t border-text-muted pt-3">
         <dt className="mb-2 text-text-secondary">{d.history}</dt>
         <dd>
           <ol className="flex flex-col gap-2">

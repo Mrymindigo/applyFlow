@@ -1,4 +1,4 @@
-import { Locale } from "@/types/enums/Local";
+import { Locale } from "@/types/enums/Locale";
 
 /** Numbers follow the app language: Persian digits in "fa", Latin digits in "en". */
 export function formatNumber(n: number, locale: Locale): string {

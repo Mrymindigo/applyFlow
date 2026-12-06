@@ -3,7 +3,7 @@
 import { useI18n } from "@/context/LocaleContext";
 import type { ApplicationStatus } from "@/types/applications";
 
-const statusStyles: Record<ApplicationStatus, string> = {
+export const statusStyles: Record<ApplicationStatus, string> = {
   Applied: "bg-status-applied-bg text-status-applied",
   Interview: "bg-status-interview-bg text-status-interview",
   Offer: "bg-status-offer-bg text-status-offer",

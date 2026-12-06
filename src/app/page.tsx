@@ -31,16 +31,16 @@ export default function Home() {
 
       {/* user status charts */}
       {/* one column on phones, three columns (35/25/40) from lg up */}
-      <div className="grid w-full gap-6 lg:h-[300px] lg:grid-cols-[35fr_25fr_40fr]">
-        <div className="min-h-[260px] lg:min-h-0">
+      <div className="grid w-full gap-6 lg:h-75 lg:grid-cols-[35fr_25fr_40fr]">
+        <div className="min-h-65 lg:min-h-0">
           <ApplicationStatics />
         </div>
 
-        <div className="min-h-[300px] lg:min-h-0">
+        <div className="min-h-75 lg:min-h-0">
           <JobAppliedChart />
         </div>
 
-        <div className="min-h-[260px] lg:min-h-0">
+        <div className="min-h-65 lg:min-h-0">
           <UpcomingInterview href="/applications" />
         </div>
       </div>

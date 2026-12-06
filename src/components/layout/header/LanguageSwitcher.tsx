@@ -2,7 +2,7 @@
 
 import { MdTranslate } from 'react-icons/md'
 import { useI18n } from '@/context/LocaleContext'
-import { Locale } from '@/types/enums/Local'
+import { Locale } from '@/types/enums/Locale'
 
 /** Toggles between the two locales; the label shows the language you will switch TO. */
 function LanguageSwitcher() {

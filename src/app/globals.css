@@ -46,6 +46,9 @@
   --avatar-2: #F1AD54;
   --avatar-3: #A78BFA;
   --avatar-4: #BFDBFE;
+
+  /* shadow */
+  --shadow-card: 0 8px 30px rgb(79 70 229 / 0.15);
 }
 
 @theme inline {
@@ -78,8 +81,10 @@
   --color-status-offer-bg: var(--status-offer-bg);
   --color-status-rejected-bg: var(--status-rejected-bg);
 
-  /* Avatars */
-  --color-avatar-1: var(--avatar-1);
+  /* Card shadow, used as `shadow-card` */
+  --shadow-card: var(--shadow-card)
+    /* Avatars */
+    --color-avatar-1: var(--avatar-1);
   --color-avatar-2: var(--avatar-2);
   --color-avatar-3: var(--avatar-3);
   --color-avatar-4: var(--avatar-4);
@@ -125,5 +130,61 @@ html[lang="fa"] body {
         #BFDBFE 0%,
         transparent 60%),
       #FFFFFF;
+  }
+}
+
+/* Modal: bottom sheet on phones, centred dialog from sm up */
+@keyframes backdrop-in {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes sheet-up {
+  from {
+    transform: translateY(100%);
+  }
+
+  to {
+    transform: none;
+  }
+}
+
+@keyframes dialog-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.animate-backdrop {
+  animation: backdrop-in 0.2s ease-out;
+}
+
+.animate-sheet {
+  animation: sheet-up 0.28s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@media (min-width: 640px) {
+  .animate-sheet {
+    animation: dialog-pop 0.18s ease-out;
+  }
+}
+
+/* People who ask their system for less motion get none */
+@media (prefers-reduced-motion: reduce) {
+
+  .animate-backdrop,
+  .animate-sheet {
+    animation: none;
   }
 }

@@ -28,7 +28,7 @@ export default function UpcomingInterview({ href }: InterviewSituationProps) {
         {steps.length === 0 ? (
           <p className="py-6 text-center text-sm text-text-secondary">{n.empty}</p>
         ) : (
-          <ul className="divide-y divide-black/5 overflow-y-auto">
+          <ul className="divide-y divide-primary/5 overflow-y-auto">
             {steps.map((step) => {
               const { application } = step
               return (
@@ -51,7 +51,7 @@ export default function UpcomingInterview({ href }: InterviewSituationProps) {
           </ul>
         )}
 
-        <Link href={href} className="inline-flex items-center gap-1 text-sm font-medium text-[#8B5CF6] hover:underline">
+        <Link href={href} className="inline-flex items-center gap-1 text-sm font-medium text-primary hover:underline">
           {n.viewAll} <FiChevronRight size={14} className="rtl:rotate-180" />
         </Link>
       </div>

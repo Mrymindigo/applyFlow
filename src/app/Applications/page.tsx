@@ -1,15 +1,14 @@
+import type { Metadata } from "next";
 
-export const metadata = {
-  title: "ApplyFlow | Applications",
-};
+import ApplicationsView from "@/components/application/ApplicationsView";
+import { getDictionary } from "@/dictionary/server";
 
-
-function page() {
-  return (
-    <div>
-      applications page
-    </div>
-  )
+export async function generateMetadata(): Promise<Metadata> {
+  const dict = await getDictionary();
+  return { title: `${dict.nav.applications} | ApplyFlow` };
 }
 
-export default page
+export default function ApplicationsPage() {
+  return <ApplicationsView />;
+}
+

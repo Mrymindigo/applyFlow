@@ -12,7 +12,7 @@ import {
 
 import { dictionaries, type Dictionary } from "@/dictionary";
 import { LOCALE_COOKIE, localeDir, type Direction } from "@/dictionary/config";
-import { Locale } from "@/types/enums/Local";
+import { Locale } from "@/types/enums/Locale";
 
 interface LocaleContextValue {
     locale: Locale;

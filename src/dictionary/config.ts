@@ -1,4 +1,4 @@
-import { Locale } from "@/types/enums/Local";
+import { Locale } from "@/types/enums/Locale";
 
 export const DEFAULT_LOCALE = Locale.Fa;
 export const LOCALE_COOKIE = "locale";

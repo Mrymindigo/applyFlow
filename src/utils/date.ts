@@ -1,4 +1,4 @@
-import { Locale } from "@/types/enums/Local";
+import { Locale } from "@/types/enums/Locale";
 
 /**
  * Dates are always STORED as Gregorian ISO strings (YYYY-MM-DD, or YYYY-MM-DDTHH:mm for interviews)

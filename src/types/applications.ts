@@ -45,18 +45,15 @@ export type NewApplication = Omit<
     "id" | "createdAt" | "statusHistory" | "interviews"
 >;
 
-export interface SidebarContextValue {
-    open: boolean
-    openSidebar: () => void
-    closeSidebar: () => void
-}
-
-export interface ApplicationsContextType {
+export interface UseApplicationsResult {
     applications: Applications[];
     /** False on the server and during hydration; true once localStorage has been read. */
     isLoaded: boolean;
     addApplication: (data: NewApplication) => void;
     updateStatus: (id: string, status: ApplicationStatus) => void;
+    /** Saves an edit from the form; a changed status is added to the history. */
+    updateApplication: (id: string, data: NewApplication) => void;
+    deleteApplication: (id: string) => void;
     /** Adds sample applications (dates relative to today) so the app can be tried without typing. */
     loadDemoData: () => void;
 }

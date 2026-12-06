@@ -1,4 +1,4 @@
-import { Locale } from '../types/enums/Local';
+import { Locale } from '../types/enums/Locale';
 import { en } from './en';
 import { fa } from './fa';
 import type { Dictionary } from './fa';
