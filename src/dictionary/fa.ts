@@ -49,6 +49,10 @@ export const fa = {
     dashboard: {
         title: "داشبورد",
         subtitle: "نگاهی به روند کاریابی‌ات بینداز",
+        greetingMorning: "صبح بخیر، {name}",
+        greetingAfternoon: "عصر بخیر، {name}",
+        greetingEvening: "شب بخیر، {name}",
+        greetingDefault: "سلام، {name}",
         stats: {
             total: "کل درخواست‌ها",
             interviewed: "مصاحبه‌شده",
@@ -146,7 +150,23 @@ export const fa = {
     settings: {
         title: "تنظیمات",
         languageTitle: "زبان",
+        profileTitle: "پروفایل",
+        profileHint: "اسم و آواتاری که در هدر و داشبورد می‌بینی.",
         languageHint: "زبان پیش‌فرض فارسی است و انتخاب تو در مرورگر ذخیره می‌شود.",
+    },
+    profile: {
+        welcomeTitle: "به ApplyFlow خوش آمدی",
+        welcomeText: "همه‌ی درخواست‌های کاریت را یک‌جا ببین و بدان کار کجا رسیده. فقط اسمت را بگو و یک آواتار انتخاب کن.",
+        privacy: "اطلاعاتت فقط روی همین دستگاه ذخیره می‌شود، نه روی سرور.",
+        nameLabel: "اسمت",
+        namePlaceholder: "مثلاً سارا یا علی",
+        avatarLabel: "یک آواتار انتخاب کن",
+        avatarOption: "آواتار {n}",
+        start: "شروع کنیم",
+        saved: "ذخیره شد",
+        menuLabel: "پروفایل و تنظیمات",
+        signOut: "خروج از پروفایل",
+        signOutHint: "درخواست‌هایت روی این دستگاه می‌مانند؛ فقط پروفایل پاک می‌شود.",
     },
 };
 

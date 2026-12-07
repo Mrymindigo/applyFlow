@@ -1,9 +1,9 @@
-import React from 'react'
+import SettingsView from '@/components/settings/SettingsView'
 
 function page() {
   return (
     <div>
-      setting page
+     <SettingsView />
     </div>
   )
 }

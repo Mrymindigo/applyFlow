@@ -56,7 +56,7 @@ export default function RecentApplications() {
   return (
     <section className="flex flex-col gap-4 w-full bg-background shadow-card px-6 py-4 rounded-3xl">
       {/* Header */}
-      <div className="flex items-center justify-between gap-3">
+      <div className="flex items-center justify-between gap-6 md:gap-3 flex-col md:flex-row">
         <Title title={t.title} />
         <button
           onClick={() => setShowForm(true)}

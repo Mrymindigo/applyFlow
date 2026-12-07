@@ -1,19 +1,17 @@
-
 import type { Metadata } from "next";
-import "./globals.css";
 import { Inter, Plus_Jakarta_Sans, Vazirmatn } from "next/font/google";
+import "./globals.css";
 
 import { SidebarProvider } from "@/context/ApplicationsContext";
 import { LocaleProvider } from "@/context/LocaleContext";
+import ProfileGate from "@/components/profile/ProfileGate";
 import { dictionaries } from "@/dictionary";
 import { localeDir } from "@/dictionary/config";
 import { getLocale } from "@/dictionary/server";
 
-import Header from "../components/layout/header/Header";
-import Sidebar from "../components/layout/sidebar/Sidebar";
+import Header from '../components/layout/header/Header'
+import Sidebar from '../components/layout/sidebar/Sidebar'
 
-// Allow blocking access to runtime data during rendering.
-export const instant = false;
 
 const inter = Inter({
   subsets: ["latin"],
@@ -22,51 +20,45 @@ const inter = Inter({
 });
 
 const jakarta = Plus_Jakarta_Sans({
-  subsets: ["latin"],
-  variable: "--font-jakarta",
-  display: "swap",
-});
+  subsets: ['latin'],
+  variable: '--font-jakarta',
+  display: 'swap'
+})
 
+// Inter has no Persian glyphs, so Persian text gets Vazirmatn.
 const vazir = Vazirmatn({
   subsets: ["arabic", "latin"],
   variable: "--font-vazir",
   display: "swap",
 });
 
-
 export async function generateMetadata(): Promise<Metadata> {
   const { meta } = dictionaries[await getLocale()];
-  return {
-    title: meta.title,
-    description: meta.description,
-  };
+  return { title: meta.title, description: meta.description };
 }
 
-export default async function RootLayout({
-  children,
-}: LayoutProps<"/">) {
+export default async function RootLayout({ children }: LayoutProps<"/">) {
   const locale = await getLocale();
 
   return (
     <html
       lang={locale}
       dir={localeDir(locale)}
-      className="h-full antialiased"
+      className={`h-full antialiased`}
     >
-      <body
-        className={`${inter.variable} ${jakarta.variable} ${vazir.variable} min-h-screen w-full min-w-0 flex`}
-      >
+      <body className={`${inter.variable} ${jakarta.variable} ${vazir.variable} h-screen overflow-hidden flex w-full`}>
         <LocaleProvider initialLocale={locale}>
+          <ProfileGate>
             <SidebarProvider>
-              <Sidebar />
-              <div className="flex flex-1 min-w-0 min-h-0 flex-col">
-                <Header />
-
-                <main className="flex-1 min-h-0 min-w-0 px-4 sm:px-10 pb-10">
-                  {children}
-                </main>
-              </div>
+                <Sidebar />
+                <div className="flex flex-col w-[85%] min-w-0 flex-1">
+                  <Header />
+                  <main className="flex-1 overflow-y-auto px-4 sm:px-10 pb-10">
+                    {children}
+                  </main>
+                </div>
             </SidebarProvider>
+          </ProfileGate>
         </LocaleProvider>
       </body>
     </html>

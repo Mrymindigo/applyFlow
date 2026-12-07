@@ -1,31 +1,37 @@
-import Image from 'next/image'
+'use client'
+
+import Link from 'next/link'
 import { RiNotification2Line } from 'react-icons/ri'
-import type { ProfileProps } from '@/types/profile'
+import Avatar from '@/components/profile/avatars'
+import { useI18n } from '@/context/LocaleContext'
+import { useProfile } from '@/hooks/useProfile'
 
+/** Notifications button + the person's avatar and name (links to Settings, where both can be changed). */
+export default function Profile() {
+  const { dict } = useI18n()
+  const { profile } = useProfile()
 
-export default function Profile({ src, alt, name, height, width }: ProfileProps) {
   return (
     <div className='flex shrink-0 items-center gap-3'>
       <button
         type='button'
-        aria-label='Notifications'
+        aria-label={dict.common.notifications}
         className='flex h-10 w-10 items-center justify-center rounded-full text-lg bg-text-muted text-primary-light transition-colors duration-200 hover:bg-primary'
       >
         <RiNotification2Line />
       </button>
 
-      <div className='flex items-center gap-2'>
-        <Image
-          src={src}
-          alt={alt}
-          height={height}
-          width={width}
-          className='rounded-full'
-        />
-        {/* hide name in mobile mode */}
-        <span className='hidden sm:inline text-text-primary'>{name}</span>
-      </div>
+      {profile && (
+        <Link
+          href='/settings'
+          aria-label={dict.profile.menuLabel}
+          className='flex items-center gap-2 rounded-full transition-opacity hover:opacity-80 focus-visible:outline-2 focus-visible:outline-primary'
+        >
+          <Avatar id={profile.avatarId} size={40} />
+          {/* hide name in mobile mode */}
+          <span className='hidden max-w-32 truncate text-text-primary sm:inline'>{profile.name}</span>
+        </Link>
+      )}
     </div>
   )
 }
-

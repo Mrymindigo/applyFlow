@@ -18,7 +18,7 @@ function Header() {
         {/*: mobile hamburger*/}
         <button
           type='button'
-          aria-label='Open menu'
+          aria-label={dict.nav.openMenu}
           aria-expanded={open}
           onClick={openSidebar}
           className='md:hidden flex h-10 w-10 shrink-0 items-center justify-center text-xl text-text-primary transition-transform duration-150 active:scale-95'>
@@ -26,17 +26,17 @@ function Header() {
         </button>
 
         {/* searchinput*/}
-        <SearchInput className='hidden md:block' placeholder='Search applications...' />
+        <SearchInput className='hidden md:block' placeholder={dict.common.searchPlaceholder} />
 
         {/* mobile searchinput*/}
         <div className='md:hidden'>
-          <SearchToggle placeholder='Search applications...' />
+          <SearchToggle placeholder={dict.common.searchPlaceholder} />
         </div>
       </div>
 
       <div className='flex shrink-0 items-center gap-3'>
         <LanguageSwitcher />
-        <Profile src='/profile-photo.jpg' alt={dict.common.profilePhoto} name='Maryam' width={40} height={40} />
+        <Profile />
       </div>
     </header>
   )

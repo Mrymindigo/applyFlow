@@ -1,4 +1,4 @@
-import type { Applications } from "@/types/applicatons";
+import type { Applications } from "@/types/applications";
 import { addDaysISO } from "@/utils/date";
 import { newId } from "@/utils/id";
 

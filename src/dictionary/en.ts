@@ -51,6 +51,10 @@ export const en: Dictionary = {
     dashboard: {
         title: "Dashboard",
         subtitle: "Take a look at your job search progress",
+        greetingMorning: "Good morning, {name}",
+        greetingAfternoon: "Good afternoon, {name}",
+        greetingEvening: "Good evening, {name}",
+        greetingDefault: "Hello, {name}",
         stats: {
             total: "Total applied",
             interviewed: "Interviewed",
@@ -148,7 +152,23 @@ export const en: Dictionary = {
     settings: {
         title: "Settings",
         languageTitle: "Language",
+        profileTitle: "Profile",
+        profileHint: "The name and avatar you see in the header and on the dashboard.",
         languageHint: "Persian is the default; your choice is saved in this browser.",
+    },
+    profile: {
+        welcomeTitle: "Welcome to ApplyFlow",
+        welcomeText: "See every job application in one place and know where each one stands. Just tell us your name and pick an avatar.",
+        privacy: "Your data is stored only on this device, not on a server.",
+        nameLabel: "Your name",
+        namePlaceholder: "e.g. Sara or Alex",
+        avatarLabel: "Pick an avatar",
+        avatarOption: "Avatar {n}",
+        start: "Let's start",
+        saved: "Saved",
+        menuLabel: "Profile and settings",
+        signOut: "Sign out of profile",
+        signOutHint: "Your applications stay on this device; only the profile is removed.",
     },
 };
 

@@ -39,7 +39,7 @@ export default function ApplicationsView() {
   return (
     <div className="mt-8 flex flex-col gap-6">
       {/* Title + add */}
-      <div className="flex items-center justify-between gap-3">
+      <div className="flex md:items-center items-start justify-between gap-6 md:gap-3 flex-col md:flex-row">
         <div className="flex flex-col gap-1">
           <h1 className="text-2xl font-bold text-text-primary">{a.title}</h1>
           {isLoaded && (
