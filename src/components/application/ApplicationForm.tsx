@@ -4,7 +4,13 @@ import React from 'react'
 import { useState } from 'react';
 import { useI18n } from '@/context/LocaleContext';
 import DateInput from '@/components/application/DateInput';
-import { APPLICATION_STATUSES, type NewApplication } from "@/types/applications";
+import {
+    APPLICATION_STATUSES,
+    APPLY_SOURCES,
+    SOURCES_WITH_NAME,
+    type ApplySource,
+    type NewApplication,
+} from "@/types/applications";
 
 const JOB_TYPES = ["Full-Time", "Part-Time", "Contract", "Internship"] as const;
 
@@ -47,12 +53,21 @@ function ApplicationForm({
         status: initial?.status ?? "Applied",
         appliedAt: initial?.appliedAt ?? defaultDate,
         notes: initial?.notes ?? "",
+        source: initial?.source,
+        sourceName: initial?.sourceName ?? "",
     });
 
     const set =
         (key: keyof NewApplication) =>
             (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) =>
                 setForm((prev) => ({ ...prev, [key]: e.target.value }));
+
+    // "Job boards" and "Other" also ask for the exact name; changing to another source forgets it.
+    const needsName = !!form.source && SOURCES_WITH_NAME.includes(form.source);
+    const setSource = (e: React.ChangeEvent<HTMLSelectElement>) => {
+        const value = e.target.value as ApplySource | "";
+        setForm((prev) => ({ ...prev, source: value || undefined, sourceName: "" }));
+    };
 
     return (
         <form
@@ -64,6 +79,7 @@ function ApplicationForm({
                     company: form.company.trim(),
                     location: form.location?.trim(),
                     notes: form.notes?.trim(),
+                    sourceName: needsName ? form.sourceName?.trim() || undefined : undefined,
                 });
             }}
             className="flex flex-col gap-3"
@@ -103,6 +119,26 @@ function ApplicationForm({
                         ))}
                     </select>
                 </Field>
+            </div>
+            <div className={needsName ? "grid grid-cols-2 gap-3" : ""}>
+                <Field label={f.source}>
+                    <select className={inputClass} value={form.source ?? ""} onChange={setSource}>
+                        <option value="">{f.sourceNone}</option>
+                        {APPLY_SOURCES.map((s) => (
+                            <option key={s} value={s}>{dict.applySource[s]}</option>
+                        ))}
+                    </select>
+                </Field>
+                {needsName && (
+                    <Field label={f.sourceName}>
+                        <input
+                            className={inputClass}
+                            value={form.sourceName ?? ""}
+                            onChange={set("sourceName")}
+                            placeholder={f.sourcePlaceholder}
+                        />
+                    </Field>
+                )}
             </div>
             <Field label={f.notes}>
                 <textarea rows={3} className={inputClass} value={form.notes} onChange={set("notes")} />

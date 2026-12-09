@@ -1,4 +1,4 @@
-import type { Applications } from "@/types/applications";
+import type { Applications, ApplySource } from "@/types/applications";
 import { addDaysISO } from "@/utils/date";
 import { newId } from "@/utils/id";
 
@@ -15,7 +15,8 @@ export function createDemoApplications(today: string): Applications[] {
         type: string,
         location: string,
         history: [Applications["status"], number][],
-        interviews: { daysFromNow: number; time: string; kind: string }[] = []
+        interviews: { daysFromNow: number; time: string; kind: string }[] = [],
+        source?: [ApplySource, string?]
     ): Applications => ({
         id: newId(),
         company,
@@ -31,19 +32,21 @@ export function createDemoApplications(today: string): Applications[] {
             at: `${day(i.daysFromNow)}T${i.time}`,
             kind: i.kind,
         })),
+        source: source?.[0],
+        sourceName: source?.[1],
     });
 
     return [
-        make("Nimbus Labs", "Front-End Developer", "Full-Time", "Remote", [["Applied", -1]]),
+        make("Nimbus Labs", "Front-End Developer", "Full-Time", "Remote", [["Applied", -1]], [], ["linkedin"]),
         make("Bluefin", "React Engineer", "Full-Time", "London, UK",
             [["Applied", -9], ["Interview", -4]],
-            [{ daysFromNow: 2, time: "14:00", kind: "Technical" }]),
+            [{ daysFromNow: 2, time: "14:00", kind: "Technical" }], ["referral"]),
         make("Orbit Studio", "UI Engineer", "Contract", "Berlin, Germany",
-            [["Applied", -12], ["Interview", -6]]),
+            [["Applied", -12], ["Interview", -6]], [], ["companySite"]),
         make("Kavosh Tech", "Web Developer", "Full-Time", "Tehran, Iran",
-            [["Applied", -20], ["Interview", -14], ["Offer", -3]]),
+            [["Applied", -20], ["Interview", -14], ["Offer", -3]], [], ["jobBoard", "Jobinja"]),
         make("Delta Systems", "Software Engineer", "Part-Time", "Remote",
-            [["Applied", -25], ["Interview", -18], ["Rejected", -10]]),
+            [["Applied", -25], ["Interview", -18], ["Rejected", -10]], [], ["email"]),
         make("Pixel Forge", "Junior Developer", "Internship", "Toronto, Canada",
             [["Applied", -15], ["Rejected", -8]]),
     ];

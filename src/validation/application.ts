@@ -1,5 +1,8 @@
 import {
     APPLICATION_STATUSES,
+    APPLY_SOURCES,
+    SOURCES_WITH_NAME,
+    type ApplySource,
     type Applications,
     type ApplicationStatus,
     type Interview,
@@ -16,6 +19,10 @@ export function isApplicationStatus(value: unknown): value is ApplicationStatus 
 }
 
 const text = (v: unknown) => (typeof v === "string" ? v : undefined);
+
+export function isApplySource(value: unknown): value is ApplySource {
+    return APPLY_SOURCES.includes(value as ApplySource);
+}
 
 function normalizeHistory(raw: unknown): StatusChange[] {
     if (!Array.isArray(raw)) return [];
@@ -77,6 +84,10 @@ export function normalizeApplication(raw: unknown): Applications | null {
             ? r.createdAt
             : `${appliedAt ?? todayISO()}T00:00:00.000Z`;
 
+    // The exact name only makes sense for sources that ask for it.
+    const source = isApplySource(r.source) ? r.source : undefined;
+    const sourceName = source && SOURCES_WITH_NAME.includes(source) ? text(r.sourceName)?.trim() || undefined : undefined;
+
     return {
         id,
         company,
@@ -89,5 +100,7 @@ export function normalizeApplication(raw: unknown): Applications | null {
         location: text(r.location),
         appliedAt,
         notes: text(r.notes),
+        source,
+        sourceName,
     };
 }

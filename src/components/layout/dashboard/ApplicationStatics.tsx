@@ -4,7 +4,7 @@ import type { IconType } from "react-icons";
 import { MdOutlineMarkEmailRead, MdOutlineHandshake, MdOutlineCancel } from "react-icons/md";
 import { RiVideoOnAiFill } from "react-icons/ri";
 
-import { useApplications } from "@/context/ApplicationsContext";
+import { useApplications } from "@/hooks/useApplications";
 import { useI18n } from "@/context/LocaleContext";
 import {
     getTotalApplications,

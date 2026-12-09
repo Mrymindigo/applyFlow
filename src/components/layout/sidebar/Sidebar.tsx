@@ -1,23 +1,17 @@
 'use client'
 import { useEffect } from 'react'
-import { AiFillRedditCircle } from 'react-icons/ai'
 import { RxDashboard } from 'react-icons/rx'
 import { VscGitStashApply } from 'react-icons/vsc'
 import { BiGroup } from 'react-icons/bi'
 import { IoCalendarNumberOutline, IoSettingsOutline, IoClose } from 'react-icons/io5'
+import Logo from '@/components/Logo'
 import SidebarMenuItem from './SidebarMenuItem'
-import { useSidebar } from '@/context/ApplicationsContext'
+import { useSidebar } from '@/context/SidebarContext'
 import { useI18n } from '@/context/LocaleContext'
+import LanguageSwitcher from './LanguageSwitcher'
 
 
-function Logo() {
-  return (
-    <div className="logo flex gap-1 text-primary-light items-center">
-      <span className='text-xl'><AiFillRedditCircle /></span>
-      <span className='font-logo font-bold'>ApplyFlow</span>
-    </div>
-  )
-}
+
 
 function Sidebar() {
   const { open, closeSidebar } = useSidebar()
@@ -44,15 +38,18 @@ function Sidebar() {
   return (
     <>
       {/* desktop*/}
-      <aside className='sidebar hidden md:block sticky top-0 h-screen w-60 shrink-0 self-start sidebar-gradient ps-4'>
+      <aside className='sidebar hidden md:flex flex-col gap-10 sticky top-0 h-screen w-60 shrink-0 self-start sidebar-gradient ps-4'>
         <div className='mt-6'>
           <Logo />
         </div>
-        <nav className='flex flex-col mt-10'>
+        <nav className='flex flex-col'>
           {menuItems.map((item) => (
             <SidebarMenuItem key={item.href} {...item} />
           ))}
         </nav>
+     <div className='flex pe-4'>
+         <LanguageSwitcher />
+     </div>
       </aside>
 
       <div
@@ -64,7 +61,7 @@ function Sidebar() {
       {/* mobile */}
       <aside
         aria-hidden={!open}
-        className={`md:hidden fixed inset-y-0 left-0 z-50 w-1/2 min-w-60 bg-primary backdrop-blur-xl border-r border-white/30 shadow-2xl transition-[transform,visibility] duration-300 ease-out ${open ? 'translate-x-0 visible' : '-translate-x-full invisible'}`}
+        className={`md:hidden fixed flex flex-col gap-10 inset-y-0 left-0 z-50 w-1/2 min-w-60 bg-primary backdrop-blur-xl border-r border-white/30 shadow-2xl transition-[transform,visibility] duration-300 ease-out ${open ? 'translate-x-0 visible' : '-translate-x-full invisible'}`}
       >
         <div className='flex items-center justify-between mt-6 mx-4'>
           <Logo />
@@ -78,11 +75,14 @@ function Sidebar() {
           </button>
         </div>
 
-        <nav className='flex flex-col mt-10 ml-4'>
+        <nav className='flex flex-col ml-4'>
           {menuItems.map((item) => (
             <SidebarMenuItem key={item.href} {...item} onClick={closeSidebar} />
           ))}
         </nav>
+        <div className='flex px-4'>
+           <LanguageSwitcher />
+        </div>
       </aside>
     </>
   )

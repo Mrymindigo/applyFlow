@@ -2,7 +2,7 @@
 
 import type { ReactNode } from "react";
 
-import LanguageSwitcher from "@/components/layout/header/LanguageSwitcher";
+import LanguageSwitcher from "@/components/layout/sidebar/LanguageSwitcher";
 import ProfileForm from "@/components/profile/ProfileForm";
 import { useI18n } from "@/context/LocaleContext";
 import { useProfile } from "@/hooks/useProfile";

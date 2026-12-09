@@ -1,6 +1,6 @@
 "use client";
 
-import { useApplications } from "@/context/ApplicationsContext";
+import { useApplications } from "@/hooks/useApplications";
 import { useI18n } from "@/context/LocaleContext";
 import Title from '@/components/layout/Title'
 import {

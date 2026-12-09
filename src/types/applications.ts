@@ -7,6 +7,21 @@ export const APPLICATION_STATUSES = [
 
 export type ApplicationStatus = (typeof APPLICATION_STATUSES)[number];
 
+/** How the person applied. Stored as these fixed keys and translated only when shown. */
+export const APPLY_SOURCES = [
+    "linkedin",
+    "companySite",
+    "jobBoard",
+    "email",
+    "referral",
+    "other",
+] as const;
+
+export type ApplySource = (typeof APPLY_SOURCES)[number];
+
+/** For these, the form also asks for the exact name (e.g. "Jobinja", "Telegram channel"). */
+export const SOURCES_WITH_NAME: readonly ApplySource[] = ["jobBoard", "other"];
+
 /** One entry of an application's timeline. `at` is a date: YYYY-MM-DD. */
 export interface StatusChange {
     status: ApplicationStatus;
@@ -37,6 +52,10 @@ export interface Applications {
     location?: string;
     appliedAt?: string; // YYYY-MM-DD
     notes?: string;
+    /** How the person applied (LinkedIn, email...). Optional: older records do not have it. */
+    source?: ApplySource;
+    /** The exact site or app, only for "jobBoard" and "other". */
+    sourceName?: string;
 }
 
 /** What the form provides; id, history and timestamps are added by the store. */

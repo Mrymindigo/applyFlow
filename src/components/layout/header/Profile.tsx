@@ -12,11 +12,11 @@ export default function Profile() {
   const { profile } = useProfile()
 
   return (
-    <div className='flex shrink-0 items-center gap-3'>
+    <div className='flex shrink-0 items-center gap-2'>
       <button
         type='button'
         aria-label={dict.common.notifications}
-        className='flex h-10 w-10 items-center justify-center rounded-full text-lg bg-text-muted text-primary-light transition-colors duration-200 hover:bg-primary'
+        className='flex h-10 w-10 items-center justify-center rounded-full text-lg  text-black transition-colors duration-200 hover:bg-primary'
       >
         <RiNotification2Line />
       </button>

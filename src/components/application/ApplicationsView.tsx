@@ -6,11 +6,13 @@ import { FiPlus } from "react-icons/fi";
 import ApplicationRow from "@/components/application/ApplicationRow";
 import StatusSelect from "@/components/application/StatusSelect";
 import { useI18n } from "@/context/LocaleContext";
+import { useSearch } from "@/context/SearchContext";
 import { format } from "@/dictionary/format";
 import { useApplications } from "@/hooks/useApplications";
 import AddApplicationModal from "@/modals/AddApplicationModal";
 import ApplicationDetailsModal from "@/modals/ApplicationDetailsModal";
 import { APPLICATION_STATUSES } from "@/types/applications";
+import { searchApplications } from "@/utils/applicationSearch";
 import {
   countByStatus,
   filterByStatus,
@@ -25,6 +27,7 @@ const SORT_KEYS: SortKey[] = ["newest", "oldest", "company"];
 export default function ApplicationsView() {
   const { applications, isLoaded, loadDemoData } = useApplications();
   const { dict, locale } = useI18n();
+  const { query, setQuery } = useSearch();
   const a = dict.applications;
 
   const [status, setStatus] = useState<StatusFilter>("all");
@@ -32,8 +35,11 @@ export default function ApplicationsView() {
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [adding, setAdding] = useState(false);
 
-  const counts = countByStatus(applications);
-  const visible = sortApplications(filterByStatus(applications, status), sort, locale);
+  // The header search narrows the list first; the status chips (and their counts) work within it.
+  const matches = searchApplications(applications, query, dict);
+  const counts = countByStatus(matches);
+  const visible = sortApplications(filterByStatus(matches, status), sort, locale);
+  const searching = query.trim().length > 0;
   const filters: StatusFilter[] = ["all", ...APPLICATION_STATUSES];
 
   return (
@@ -43,8 +49,10 @@ export default function ApplicationsView() {
         <div className="flex flex-col gap-1">
           <h1 className="text-2xl font-bold text-text-primary">{a.title}</h1>
           {isLoaded && (
-            <p className="text-xs text-text-secondary">
-              {format(a.count, { count: formatNumber(applications.length, locale) })}
+            <p className="text-xs text-text-secondary" role="status">
+              {searching
+                ? format(a.searchingFor, { query: query.trim() })
+                : format(a.count, { count: formatNumber(applications.length, locale) })}
             </p>
           )}
         </div>
@@ -120,7 +128,10 @@ export default function ApplicationsView() {
             <h2 className="text-lg font-bold text-text-primary">{a.noResultsTitle}</h2>
             <p className="text-sm text-text-secondary">{a.noResultsText}</p>
             <button
-              onClick={() => setStatus("all")}
+              onClick={() => {
+                setStatus("all");
+                setQuery("");
+              }}
               className="rounded-full border border-primary px-4 py-2 text-sm font-medium text-primary hover:bg-primary-light"
             >
               {a.resetFilters}

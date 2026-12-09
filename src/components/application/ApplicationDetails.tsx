@@ -4,6 +4,7 @@ import StatusBadge from "@/components/application/StatusBadge";
 import { useI18n } from "@/context/LocaleContext";
 import { formatDate } from "@/utils/date";
 import { jobTypeLabel } from "@/utils/labels";
+import { sourceLabel } from "@/utils/applicationSearch";
 import type { Applications } from "@/types/applications";
 
 /** Read-only details of one application. Render it inside a <Modal>. */
@@ -21,6 +22,7 @@ export default function ApplicationDetails({
     [d.type, jobTypeLabel(dict, application.type) || "—"],
     [d.location, application.location || "—"],
     [d.appliedOn, formatDate(application.appliedAt, locale)],
+    [d.source, sourceLabel(dict, application) || "—"],
   ];
 
   return (

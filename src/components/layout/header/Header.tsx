@@ -1,20 +1,22 @@
 'use client'
 
 import { RxHamburgerMenu } from 'react-icons/rx'
+import Logo from '@/components/Logo'
 import Profile from './Profile'
 import SearchInput from './SearchInput'
 import SearchToggle from './SearchToggle'
-import LanguageSwitcher from './LanguageSwitcher'
-import { useSidebar } from '@/context/ApplicationsContext'
+import { useSearch } from '@/context/SearchContext'
+import { useSidebar } from '@/context/SidebarContext'
 import { useI18n } from '@/context/LocaleContext'
 
 function Header() {
   const { open, openSidebar } = useSidebar()
   const { dict } = useI18n()
+  const { query, setQuery } = useSearch()
 
   return (
-    <header className='header shrink-0 flex items-center justify-between gap-3 px-4 sm:px-8 my-6'>
-      <div className='flex flex-1 min-w-0 items-center gap-3'>
+    <header className='header w-full shrink-0 flex items-center justify-between gap-3 px-4 sm:px-8 my-6'>
+      <div className='flex flex-1 items-center'>
         {/*: mobile hamburger*/}
         <button
           type='button'
@@ -26,16 +28,19 @@ function Header() {
         </button>
 
         {/* searchinput*/}
-        <SearchInput className='hidden md:block' placeholder={dict.common.searchPlaceholder} />
+        <SearchInput className='hidden md:block' value={query} onValueChange={setQuery} placeholder={dict.common.searchPlaceholder} />
 
         {/* mobile searchinput*/}
         <div className='md:hidden'>
-          <SearchToggle placeholder={dict.common.searchPlaceholder} />
+          <SearchToggle value={query} onValueChange={setQuery} placeholder={dict.common.searchPlaceholder} />
         </div>
       </div>
 
+      <div className='md:hidden'>
+        <Logo />
+      </div>
+
       <div className='flex shrink-0 items-center gap-3'>
-        <LanguageSwitcher />
         <Profile />
       </div>
     </header>

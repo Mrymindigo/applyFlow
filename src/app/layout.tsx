@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import { Inter, Plus_Jakarta_Sans, Vazirmatn } from "next/font/google";
 import "./globals.css";
 
-import { SidebarProvider } from "@/context/ApplicationsContext";
+import { SearchProvider } from "@/context/SearchContext";
+import { SidebarProvider } from "@/context/SidebarContext";
 import { LocaleProvider } from "@/context/LocaleContext";
 import ProfileGate from "@/components/profile/ProfileGate";
 import { dictionaries } from "@/dictionary";
@@ -32,6 +33,7 @@ const vazir = Vazirmatn({
   display: "swap",
 });
 
+export const instant = false;
 export async function generateMetadata(): Promise<Metadata> {
   const { meta } = dictionaries[await getLocale()];
   return { title: meta.title, description: meta.description };
@@ -50,13 +52,15 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
         <LocaleProvider initialLocale={locale}>
           <ProfileGate>
             <SidebarProvider>
-                <Sidebar />
-                <div className="flex flex-col w-[85%] min-w-0 flex-1">
-                  <Header />
-                  <main className="flex-1 overflow-y-auto px-4 sm:px-10 pb-10">
-                    {children}
-                  </main>
-                </div>
+              <SearchProvider>
+                  <Sidebar />
+                  <div className="flex flex-col w-[85%] min-w-0 flex-1">
+                    <Header />
+                    <main className="flex-1 overflow-y-auto px-4 sm:px-10 pb-10">
+                      {children}
+                    </main>
+                  </div>
+              </SearchProvider>
             </SidebarProvider>
           </ProfileGate>
         </LocaleProvider>
