@@ -157,7 +157,7 @@ export default function CalendarView() {
     }, [applications, selectedDate]);
 
     if (!anchorDate || !selectedDate) {
-        return <div className="mt-8 h-[520px] animate-pulse rounded-3xl bg-surface" />;
+        return <div className="mt-8 h-130 animate-pulse rounded-3xl bg-surface" />;
     }
 
     const days = getCalendarDays(anchorDate, locale);
@@ -180,8 +180,8 @@ export default function CalendarView() {
                 <p className="text-sm text-text-secondary">{c.subtitle}</p>
             </div>
 
-            <div className="grid grid-cols-1 gap-6 xl:grid-cols-[minmax(0,1.65fr)_minmax(280px,0.85fr)]">
-                <section className="rounded-3xl border border-border bg-surface p-4 shadow-sm sm:p-6">
+            <div className="flex flex-col md:flex-row gap-6 w-full">
+                <section className="md:w-[70%] rounded-3xl bg-surface p-4 shadow-[0_8px_30px_rgba(139,92,246,0.18)] sm:p-6">
                     <div className="mb-6 flex items-center justify-between gap-3">
                         <div className="flex items-center gap-2">
                             <FiCalendar className="text-primary" size={19} />
@@ -268,7 +268,7 @@ export default function CalendarView() {
                     </div>
                 </section>
 
-                <aside className="flex flex-col gap-5 rounded-3xl border border-border bg-surface p-4 shadow-sm sm:p-6">
+                <aside className="md:w-[30%] flex flex-col gap-5 rounded-3xl bg-surface p-4 shadow-sm sm:p-6">
                     <div className="flex flex-col gap-1">
                         <p className="text-xs font-medium text-text-muted">{c.selectedDay}</p>
                         <h2 className="text-base font-bold text-text-primary">{selectedDateLabel}</h2>

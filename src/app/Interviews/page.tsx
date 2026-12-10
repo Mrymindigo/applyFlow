@@ -1,11 +1,12 @@
-import React from 'react'
+import type { Metadata } from "next";
+import InterviewsView from "@/components/interviews/InterviewsView";
+import { getDictionary } from "@/dictionary/server";
 
-function page() {
-  return (
-    <div>
-      interviews page
-    </div>
-  )
+export async function generateMetadata(): Promise<Metadata> {
+  const dict = await getDictionary();
+  return { title: `${dict.nav.interviews} | ApplyFlow` };
 }
 
-export default page
+export default function InterviewsPage() {
+  return <InterviewsView />;
+}

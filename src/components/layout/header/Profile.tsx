@@ -16,7 +16,7 @@ export default function Profile() {
       <button
         type='button'
         aria-label={dict.common.notifications}
-        className='flex h-10 w-10 items-center justify-center rounded-full text-lg  text-black transition-colors duration-200 hover:bg-primary'
+        className='flex h-10 w-10 items-center justify-center rounded-full text-lg  text-primary transition-colors duration-200 hover:bg-primary-hover hover:text-primary-light'
       >
         <RiNotification2Line />
       </button>

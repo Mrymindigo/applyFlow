@@ -9,7 +9,7 @@ import { Locale } from "@/types/enums/Locale";
 
 function Section({ title, hint, children }: { title: string; hint?: string; children: ReactNode }) {
   return (
-    <section className="rounded-3xl bg-background px-6 py-5 shadow-card flex flex-col gap-2">
+    <section className="rounded-3xl bg-background px-6 py-5 shadow-[0_8px_30px_rgba(139,92,246,0.18)] flex flex-col gap-2">
       <h2 className="text-lg font-bold text-text-primary">{title}</h2>
       {hint && <p className="mb-4 mt-1 text-xs text-text-secondary">{hint}</p>}
       {!hint && <div className="mb-4" />}

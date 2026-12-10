@@ -9,3 +9,26 @@ export interface UserProfile {
     name: string;
     avatarId: AvatarId;
 }
+
+export type ExperienceColor =
+  | "indigo"
+  | "pink"
+  | "blue"
+  | "green"
+  | "yellow"
+  | "purple";
+
+export interface InterviewExperience {
+  id: string;
+  company: string;
+  position: string;
+  experience: string;
+  color: ExperienceColor;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export type NewInterviewExperience = Omit<
+  InterviewExperience,
+  "id" | "createdAt" | "updatedAt"
+>;
