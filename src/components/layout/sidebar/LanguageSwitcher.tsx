@@ -14,7 +14,7 @@ function LanguageSwitcher() {
       type='button'
       onClick={() => setLocale(target)}
       aria-label={`${dict.common.language}: ${dict.languages[target]}`}
-      className='flex h-10 shrink-0 items-center gap-1.5 rounded-full border border-border bg-surface px-3 text-sm text-text-primary transition-colors hover:bg-primary-light'
+      className='flex h-10 shrink-0 items-center gap-1.5 rounded-full border border-border bg-surface px-4 text-sm text-text-primary transition-colors hover:bg-primary-light'
     >
       <MdTranslate className='text-primary' />
       <span>{dict.languages[target]}</span>

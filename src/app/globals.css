@@ -83,8 +83,8 @@
 
   /* Card shadow, used as `shadow-card` */
   --shadow-card: var(--shadow-card)
-    /* Avatars */
-    --color-avatar-1: var(--avatar-1);
+  /* Avatars */
+  --color-avatar-1: var(--avatar-1);
   --color-avatar-2: var(--avatar-2);
   --color-avatar-3: var(--avatar-3);
   --color-avatar-4: var(--avatar-4);

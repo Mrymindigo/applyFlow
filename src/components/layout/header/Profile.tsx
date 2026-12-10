@@ -23,7 +23,7 @@ export default function Profile() {
 
       {profile && (
         <Link
-          href='/settings'
+          href='/setting'
           aria-label={dict.profile.menuLabel}
           className='flex items-center gap-2 rounded-full transition-opacity hover:opacity-80 focus-visible:outline-2 focus-visible:outline-primary'
         >

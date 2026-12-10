@@ -51,7 +51,7 @@ export default function SettingsView() {
             />
           )}
         </Section>
-        <div className="flex flex-col gap-8 md:w-[45%] w-full">
+        <div className="flex flex-col justify-between gap-8 md:w-[45%] w-full">
           {/* Language */}
           <Section title={s.languageTitle} hint={s.languageHint}>
             <div role="radiogroup" aria-label={s.languageTitle} className="flex gap-3">

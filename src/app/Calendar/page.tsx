@@ -1,11 +1,13 @@
-import React from 'react'
+import type { Metadata } from "next";
 
-function page() {
-  return (
-    <div>
-      calender page
-    </div>
-  )
+import CalendarView from "@/components/calendar/CalendarView";
+import { getDictionary } from "@/dictionary/server";
+
+export async function generateMetadata(): Promise<Metadata> {
+    const dict = await getDictionary();
+    return { title: `${dict.calendar.title} | ApplyFlow` };
 }
 
-export default page
+export default function CalendarPage() {
+    return <CalendarView />;
+}

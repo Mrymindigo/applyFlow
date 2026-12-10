@@ -11,6 +11,7 @@ import { format } from "@/dictionary/format";
 import { useApplications } from "@/hooks/useApplications";
 import AddApplicationModal from "@/modals/AddApplicationModal";
 import ApplicationDetailsModal from "@/modals/ApplicationDetailsModal";
+import SortDropDown from './SortDropDown'
 import { APPLICATION_STATUSES } from "@/types/applications";
 import { searchApplications } from "@/utils/applicationSearch";
 import {
@@ -73,35 +74,38 @@ export default function ApplicationsView() {
                 key={f}
                 onClick={() => setStatus(f)}
                 aria-pressed={status === f}
-                className={`rounded-full px-3 py-1.5 text-xs font-medium transition ${
-                  status === f
-                    ? "bg-primary text-white"
-                    : "bg-surface text-text-secondary hover:bg-primary-light"
-                }`}
+                className={`rounded-full px-3 py-1.5 text-xs font-medium transition ${status === f
+                  ? "bg-primary text-white"
+                  : "bg-surface text-text-secondary hover:bg-primary-light"
+                  }`}
               >
                 {f === "all" ? a.filterAll : dict.status[f]}{" "}
                 <span className="opacity-70">{formatNumber(counts[f], locale)}</span>
               </button>
             ))}
           </div>
-
-          <label className="flex items-center gap-2 text-xs text-text-secondary">
+          <SortDropDown
+            sort={sort}
+            setSort={setSort}
+            a={a}
+          />
+          {/* <label className="flex items-center gap-2 text-xs text-text-secondary">
             {a.sortLabel}
             <select
               value={sort}
               onChange={(e) => setSort(e.target.value as SortKey)}
-              className="rounded-xl border border-border bg-surface px-3 py-1.5 text-sm text-text-primary outline-none focus:border-primary"
+              className="rounded-lg border border-border bg-surface px-3 py-1.5 text-sm text-text-primary outline-none focus:border-primary"
             >
               {SORT_KEYS.map((k) => (
                 <option key={k} value={k}>{a.sort[k]}</option>
               ))}
             </select>
-          </label>
+          </label> */}
         </div>
       )}
 
       {/* List / empty states */}
-      <section className="rounded-3xl bg-background px-6 py-2 shadow-card">
+      <section className="rounded-3xl bg-background px-6 py-2 shadow-[0_8px_30px_rgba(139,92,246,0.18)]">
         {!isLoaded ? (
           <div className="h-40" aria-hidden="true" />
         ) : applications.length === 0 ? (
@@ -132,7 +136,7 @@ export default function ApplicationsView() {
                 setStatus("all");
                 setQuery("");
               }}
-              className="rounded-full border border-primary px-4 py-2 text-sm font-medium text-primary hover:bg-primary-light"
+              className="rounded-full border border-primary-muted px-4 py-2 text-sm font-medium text-primary hover:bg-primary-light"
             >
               {a.resetFilters}
             </button>
