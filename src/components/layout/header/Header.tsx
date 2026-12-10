@@ -3,6 +3,7 @@
 import { RxHamburgerMenu } from 'react-icons/rx'
 import Logo from '@/components/Logo'
 import Profile from './Profile'
+import InterviewReminders from './InterviewReminders'
 import SearchInput from './SearchInput'
 import SearchToggle from './SearchToggle'
 import { useSearch } from '@/context/SearchContext'
@@ -40,7 +41,8 @@ function Header() {
         <Logo />
       </div>
 
-      <div className='flex shrink-0 items-center gap-3'>
+      <div className='flex shrink-0 items-center gap-2 sm:gap-3'>
+        <InterviewReminders />
         <Profile />
       </div>
     </header>

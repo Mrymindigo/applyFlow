@@ -22,10 +22,10 @@ export function useApplications(): UseApplicationsResult {
     const addApplication = useCallback((data: NewApplication) => {
         const application: Applications = {
             ...data,
+            interviews: data.interviews ?? [],
             id: newId(),
             createdAt: new Date().toISOString(),
             statusHistory: [{ status: data.status, at: data.appliedAt || todayISO() }],
-            interviews: [],
         };
         setApplications([application, ...getSnapshot()]);
     }, []);

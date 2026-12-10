@@ -6,6 +6,7 @@ import ApplicationStatistics from '@/components/layout/dashboard/ApplicationStat
 import JobAppliedChart from '@/components/layout/dashboard/JobAppliedChart'
 // import NextSteps from '@/components/layout/dashboard/'
 import RecentApplications from "@/components/layout/dashboard/RecentApplications";
+import UpcomingInterview from "@/components/layout/dashboard/UpcomingInterview";
 import { useI18n } from "@/context/LocaleContext";
 import { format } from "@/dictionary/format";
 import { useNow } from "@/hooks/useNow";
@@ -42,9 +43,8 @@ export default function Home() {
         </div>
       </div>
 
-      {/* user status charts */}
-      {/* one column on phones, three columns (35/25/40) from lg up */}
-      <div className="grid w-full gap-6 lg:h-[300px] lg:grid-cols-[35fr_25fr_40fr]">
+      {/* Dashboard overview: statistics, chart and upcoming interviews */}
+      <div className="grid w-full gap-6 lg:min-h-[300px] lg:grid-cols-[35fr_25fr_40fr]">
         <div className="min-h-[260px] lg:min-h-0">
           <ApplicationStatistics />
         </div>
@@ -53,9 +53,9 @@ export default function Home() {
           <JobAppliedChart />
         </div>
 
-        {/* <div className="min-h-[260px] lg:min-h-0">
-          <NextSteps href="/applications" />
-        </div> */}
+        <div className="min-h-[260px] lg:min-h-0">
+          <UpcomingInterview href="/calendar" />
+        </div>
       </div>
 
       {/* recent application history table */}

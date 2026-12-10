@@ -2,7 +2,7 @@
 
 import StatusBadge from "@/components/application/StatusBadge";
 import { useI18n } from "@/context/LocaleContext";
-import { formatDate } from "@/utils/date";
+import { formatDate, formatDateTime } from "@/utils/date";
 import { jobTypeLabel } from "@/utils/labels";
 import { sourceLabel } from "@/utils/applicationSearch";
 import type { Applications } from "@/types/applications";
@@ -40,6 +40,25 @@ export default function ApplicationDetails({
           <StatusBadge status={application.status} />
         </dd>
       </div>
+
+      {application.interviews.length > 0 && (
+        <div className="border-t border-text-muted pt-3">
+          <dt className="mb-2 text-text-secondary">{dict.form.interviewSchedule}</dt>
+          <dd className="flex flex-col gap-2">
+            {application.interviews.map((interview) => (
+              <div key={interview.id} className="rounded-xl bg-primary-light/60 p-3">
+                <p className="font-medium text-text-primary">{formatDateTime(interview.at, locale)}</p>
+                {interview.kind && <p className="mt-1 text-xs text-text-secondary">{interview.kind}</p>}
+                {interview.link && (
+                  <a href={interview.link} target="_blank" rel="noreferrer" className="mt-2 inline-block text-xs font-medium text-primary hover:underline">
+                    {dict.common.openMeeting}
+                  </a>
+                )}
+              </div>
+            ))}
+          </dd>
+        </div>
+      )}
 
       {application.notes && (
         <div>

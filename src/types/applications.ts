@@ -62,7 +62,9 @@ export interface Applications {
 export type NewApplication = Omit<
     Applications,
     "id" | "createdAt" | "statusHistory" | "interviews"
->;
+> & {
+    interviews: Interview[];
+};
 
 export interface UseApplicationsResult {
     applications: Applications[];

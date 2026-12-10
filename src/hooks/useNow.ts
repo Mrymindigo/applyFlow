@@ -1,13 +1,21 @@
-import { useSyncExternalStore } from "react";
+"use client";
+
+import { useEffect, useState } from "react";
 import { nowLocalISO } from "@/utils/date";
 
-const subscribe = () => () => { };
-
 /**
- * Current local time as YYYY-MM-DDTHH:mm, or null on the server / during hydration.
- * Reading the clock through useSyncExternalStore avoids hydration mismatches
- * (the server and the user live in different time zones).
+ * Current local time as YYYY-MM-DDTHH:mm.
+ * Starts as null so server and first client render match, then refreshes once a minute.
  */
 export function useNow(): string | null {
-  return useSyncExternalStore<string | null>(subscribe, nowLocalISO, () => null);
+  const [now, setNow] = useState<string | null>(null);
+
+  useEffect(() => {
+    const update = () => setNow(nowLocalISO());
+    update();
+    const interval = window.setInterval(update, 30_000);
+    return () => window.clearInterval(interval);
+  }, []);
+
+  return now;
 }
