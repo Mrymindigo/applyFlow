@@ -13,7 +13,7 @@ export default function Notifications() {
     const { applications, isLoaded } = useApplications();
     const { dict, locale, dir } = useI18n();
     const now = useNow();
-    const t = dict.notifications;
+    const t = dict.dashboard.reminders;
     const upcoming = useMemo(() => {
         if (!now) return [];
         const limit = new Date();
@@ -27,10 +27,18 @@ export default function Notifications() {
 
     return (
         <div className="relative">
-            <button type="button" aria-label={t.title} aria-expanded={open} onClick={() => setOpen((v) => !v)}
+            <button
+                type="button"
+                aria-label={t.title}
+                aria-expanded={open}
+                onClick={() => setOpen((v) => !v)}
                 className="relative flex h-10 w-10 items-center justify-center rounded-full text-lg text-primary transition hover:bg-primary-light">
                 <FiBell />
-                {isLoaded && upcoming.length > 0 && <span className="absolute end-1 top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-status-rejected px-1 text-[9px] font-bold text-white">{upcoming.length > 9 ? "9+" : upcoming.length}</span>}
+                {isLoaded && upcoming.length > 0 &&
+                    <span className="absolute inset-e-1 top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-status-rejected px-1 text-[9px] font-bold text-white">
+                        {upcoming.length > 9 ? "9+" : upcoming.length}
+                    </span>
+                }
             </button>
             {open && <>
                 <button aria-label={dict.common.close} className="fixed inset-0 z-40 cursor-default" onClick={() => setOpen(false)} />
@@ -56,7 +64,14 @@ export default function Notifications() {
                             </li>)}
                         </ul>
                     )}
-                    <Link href="/calendar" onClick={() => setOpen(false)} className="mt-3 flex items-center justify-center gap-2 rounded-xl bg-primary px-3 py-2 text-xs font-semibold text-white transition hover:bg-primary-hover"><FiCalendar size={14} />{t.openCalendar}</Link>
+                    <Link
+                        href="/calendar"
+                        onClick={() => setOpen(false)}
+                        className="mt-3 flex items-center justify-center gap-2 rounded-xl bg-primary px-3 py-2 text-xs font-semibold text-white transition hover:bg-primary-hover"
+                    >
+                        <FiCalendar size={14} />
+                        {t.viewCalendar}
+                    </Link>
                 </div>
             </>}
         </div>

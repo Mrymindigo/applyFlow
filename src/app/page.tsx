@@ -34,7 +34,7 @@ export default function Home() {
           <h1 className="font-bold text-2xl text-text-primary">
             {format(greeting, { name: profile?.name ?? dict.common.guest })}
           </h1>
-          <p className="text-xs text-text-secondary">
+          <p className="md:text-xs text-[10px] text-text-secondary">
             {dict.dashboard.subtitle}
           </p>
         </div>
