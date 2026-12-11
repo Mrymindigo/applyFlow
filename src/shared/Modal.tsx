@@ -63,7 +63,9 @@ export default function Modal({ title, onClose, footer, children }: ModalProps) 
           </button>
         </div>
 
-        <div className="min-h-0 flex-1 overflow-y-auto px-6 py-2">{children}</div>
+        <div className="min-h-0 flex-1 overflow-y-auto px-6 py-2 scrollbar-none">
+          {children}
+        </div>
 
         {footer && (
           <div className="shrink-0 border-t border-primary/5 px-6 pb-[max(1rem,env(safe-area-inset-bottom))] pt-4">

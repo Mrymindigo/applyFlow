@@ -48,15 +48,15 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
       dir={localeDir(locale)}
       className={`h-full antialiased`}
     >
-      <body className={`${inter.variable} ${jakarta.variable} ${vazir.variable} h-screen overflow-hidden flex w-full`}>
+      <body className={`${inter.variable} ${jakarta.variable} ${vazir.variable} flex w-full`}>
         <LocaleProvider initialLocale={locale}>
           <ProfileGate>
             <SidebarProvider>
               <SearchProvider>
                   <Sidebar />
-                  <div className="flex flex-col w-[85%] min-w-0 flex-1">
+                  <div className="flex flex-col w-full md:w-[85%] min-w-0 sticky ">
                     <Header />
-                    <main className="flex-1 overflow-y-auto px-4 sm:px-10 pb-10">
+                    <main className="flex-1 px-4 md:px-10 pb-10">
                       {children}
                     </main>
                   </div>

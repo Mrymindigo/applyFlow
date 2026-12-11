@@ -35,7 +35,7 @@ export default function SettingsView() {
   return (
     <div className="mt-8 flex w-full flex-col gap-6">
       <h1 className="text-2xl font-bold text-text-primary">{s.title}</h1>
-      <div className="flex flex-col md:flex-row gap-16 w-full justify-center">
+      <div className="flex flex-col md:flex-row gap-8 md:gap-16 justify-center items-center">
         {/* Profile */}
         <Section title={s.profileTitle} hint={s.profileHint}>
           {isLoaded && profile && (

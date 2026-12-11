@@ -48,7 +48,9 @@ export default function ApplicationsView() {
       {/* Title + add */}
       <div className="flex md:items-center items-start justify-between gap-6 md:gap-3 flex-col md:flex-row">
         <div className="flex flex-col gap-1">
-          <h1 className="text-2xl font-bold text-text-primary">{a.title}</h1>
+          <h1 className="text-2xl font-bold text-text-primary">
+            {a.title}
+          </h1>
           {isLoaded && (
             <p className="text-xs text-text-secondary" role="status">
               {searching
@@ -89,18 +91,6 @@ export default function ApplicationsView() {
             setSort={setSort}
             a={a}
           />
-          {/* <label className="flex items-center gap-2 text-xs text-text-secondary">
-            {a.sortLabel}
-            <select
-              value={sort}
-              onChange={(e) => setSort(e.target.value as SortKey)}
-              className="rounded-lg border border-border bg-surface px-3 py-1.5 text-sm text-text-primary outline-none focus:border-primary"
-            >
-              {SORT_KEYS.map((k) => (
-                <option key={k} value={k}>{a.sort[k]}</option>
-              ))}
-            </select>
-          </label> */}
         </div>
       )}
 

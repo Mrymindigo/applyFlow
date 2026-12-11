@@ -161,7 +161,7 @@ export const en: Dictionary = {
         followUpAt: "Follow-up date",
         notes: "Notes (optional)",
         interviewSchedule: "Schedule an interview",
-        interviewScheduleHint: "Optional. Add a date and time to show this interview on your dashboard and reminders.",
+        interviewScheduleHint: "Optional",
         interviewDate: "Interview date",
         interviewTime: "Interview time",
         interviewType: "Interview stage or type",
@@ -201,7 +201,7 @@ export const en: Dictionary = {
         experiencePlaceholder: "Write about the interview process, questions you were asked, and what you learned...",
         chooseColor: "Card color",
         addButton: "Add experience",
-        saveButton: "Save experience",
+        saveButton: "Save",
         deleteConfirm: "Are you sure you want to delete this experience?",
         colors: {
             indigo: "Indigo",
@@ -217,7 +217,7 @@ export const en: Dictionary = {
         languageTitle: "Language",
         profileTitle: "Profile",
         profileHint: "The name and avatar you see in the header and on the dashboard.",
-        languageHint: "Persian is the default; your choice is saved in this browser.",
+        languageHint: "Choose your language.",
     },
     calendar: {
         title: "Calendar",

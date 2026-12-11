@@ -44,16 +44,16 @@ export default function Home() {
       </div>
 
       {/* Dashboard overview: statistics, chart and upcoming interviews */}
-      <div className="grid w-full gap-6 lg:min-h-[300px] lg:grid-cols-[35fr_25fr_40fr]">
-        <div className="min-h-[260px] lg:min-h-0">
+      <div className="grid w-full gap-6 lg:min-h-75 lg:grid-cols-[35fr_25fr_40fr]">
+        <div className="min-h-65 lg:min-h-0">
           <ApplicationStatistics />
         </div>
 
-        <div className="min-h-[300px] lg:min-h-0">
+        <div className="min-h-75 lg:min-h-0">
           <JobAppliedChart />
         </div>
 
-        <div className="min-h-[260px] lg:min-h-0">
+        <div className="min-h-65 lg:min-h-0">
           <UpcomingInterview href="/calendar" />
         </div>
       </div>
