@@ -251,6 +251,17 @@ export const en: Dictionary = {
         signOut: "Sign out of profile",
         signOutHint: "Your applications stay on this device; only the profile is removed.",
     },
+    errors: {
+        title: "Something went wrong!",
+        description: "Sorry, something unexpected happened while displaying this page. Please try again.",
+        retry: "Try again",
+    },
+    notFound: {
+    code: "404",
+    title: "Page not found!",
+    description: "The page you're looking for may have been moved or no longer exists.",
+    backHome: "Back to dashboard",
+},
 };
 
 export default en;
