@@ -33,7 +33,7 @@ const vazir = Vazirmatn({
   display: "swap",
 });
 
-// export const instant = false;
+export const instant = false;
 export async function generateMetadata(): Promise<Metadata> {
   const { meta } = dictionaries[await getLocale()];
   return { title: meta.title, description: meta.description };
