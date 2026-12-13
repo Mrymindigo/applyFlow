@@ -56,7 +56,7 @@ export default function InterviewReminders() {
                 <div
                     dir={dir}
                     className="absolute end-0 top-12 z-50 w-[min(340px,calc(100vw-2rem))] rounded-2xl border border-border bg-surface p-4 shadow-xl max-sm:fixed max-sm:left-1/2 max-sm:right-auto max-sm:top-20 max-sm:w-[calc(100vw-2rem)] max-sm:max-w-[340px] max-sm:-translate-x-1/2"
-                    >
+                >
                     <div className="flex items-center justify-between border-b border-border px-4 py-3">
                         <div>
                             <h3 className="text-sm font-bold text-text-primary">

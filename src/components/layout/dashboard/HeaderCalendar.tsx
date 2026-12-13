@@ -41,7 +41,7 @@ export default function HeaderCalendar() {
 
             {/* Calendar Popup: Jalali calendar for Persian, Gregorian for English */}
             {isOpen && (
-                <div className="absolute end-0 top-full z-50 mt-2 w-max rounded-xl border border-border bg-surface p-3 shadow-xl">
+                <div  className="absolute end-0 top-12 z-50 w-[min(340px,calc(100vw-2rem))] rounded-2xl border border-border bg-surface p-4 shadow-xl max-sm:fixed max-sm:left-1/2 max-sm:right-auto max-sm:top-20 max-sm:w-[calc(100vw-2rem)] max-sm:max-w-[340px] max-sm:-translate-x-1/2">
                     {locale === Locale.Fa ? (
                         <PersianDayPicker
                             mode="single"
